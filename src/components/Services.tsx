@@ -125,10 +125,6 @@ function ServiceCard({
       ) : null}
       <p className="service-card__desc">{s.description}</p>
 
-      <div className="service-card__illo" aria-hidden="true">
-        <img src={s.illustration} alt="" loading="lazy" decoding="async" />
-      </div>
-
       <div className="service-card__price-row">
         <span>
           <span className="service-card__from">à partir de</span>
@@ -159,6 +155,10 @@ function ServiceCard({
           <span>Découvrir</span>
           <img className="btn__icon" src={icons.arrowDark} alt="" aria-hidden="true" />
         </a>
+      </div>
+
+      <div className="service-card__illo" aria-hidden="true">
+        <img src={s.illustration} alt="" loading="lazy" decoding="async" />
       </div>
     </article>
   )

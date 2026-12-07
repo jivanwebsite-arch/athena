@@ -354,7 +354,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(0.75rem, 2vw, 2rem);
   width: 100%;
@@ -370,15 +370,6 @@
 .project-row:hover,
 .project-row:focus-visible {
   background: rgba(255, 255, 255, 0.55);
-}
-
-.project-row__index {
-  align-self: flex-start;
-  padding-top: 0.5em;
-  font-size: var(--fs-label);
-  font-weight: 600;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 
 .project-row__main {
@@ -439,9 +430,9 @@
   place-items: center;
   width: clamp(2.3rem, 2.8vw, 2.9rem);
   aspect-ratio: 1;
-  border: 0.0625rem solid var(--line-strong);
+  border: 0.0625rem solid var(--ink);
   border-radius: 50%;
-  background: var(--white);
+  background: var(--ink);
   transition:
     background var(--dur) var(--ease),
     border-color var(--dur) var(--ease),
@@ -455,14 +446,9 @@
 
 .project-row:hover .project-row__arrow,
 .project-row:focus-visible .project-row__arrow {
-  background: var(--ink-2);
-  border-color: var(--ink-2);
+  background: #000000;
+  border-color: #000000;
   transform: translate(0.2rem, -0.2rem);
-}
-
-.project-row:hover .project-row__arrow img,
-.project-row:focus-visible .project-row__arrow img {
-  filter: invert(1) brightness(2);
 }
 
 .projects__foot {
@@ -482,7 +468,7 @@
 
 @media (min-width: 64rem) {
   .project-row {
-    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
   }
   .project-row__services {
     display: block;
@@ -495,7 +481,7 @@
   }
 
   .project-row {
-    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
   }
 
   .project-row__thumb {
@@ -505,7 +491,7 @@
 
 @media (max-width: 40rem) {
   .project-row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .project-row__year,
@@ -1372,6 +1358,112 @@
   .contact__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* Quick-add : liste de services dans le contact (référence) */
+
+.contact__quick {
+  max-width: var(--max);
+  margin: max(2rem, 4vh) auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.1rem);
+}
+
+.quick-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  text-align: left;
+  padding: clamp(1rem, 1.6vw, 1.3rem);
+  padding-right: clamp(2.6rem, 3vw, 3rem);
+  background: var(--white);
+  border: 0.0625rem solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    border-color var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+
+.quick-item:hover {
+  border-color: var(--line-strong);
+}
+
+.quick-item.is-selected {
+  border-color: var(--ink);
+  background: #fbfaf7;
+}
+
+.quick-item__cat {
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 550;
+}
+
+.quick-item__name {
+  font-family: var(--sans);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.quick-item__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.4rem;
+}
+
+.quick-item__from {
+  font-size: var(--fs-label);
+  color: var(--muted);
+}
+
+.quick-item__price {
+  font-family: var(--sans);
+  font-weight: 650;
+  font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.quick-item__time {
+  font-size: var(--fs-label);
+  color: var(--muted);
+}
+
+.quick-item__plus {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink-2);
+  transition:
+    background var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.quick-item__plus img {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.quick-item:hover .quick-item__plus {
+  transform: scale(1.1);
+}
+
+.quick-item.is-selected .quick-item__plus {
+  background: #000000;
 }
 
 /* Booking */

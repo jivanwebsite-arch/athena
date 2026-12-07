@@ -106,7 +106,7 @@ export default function Projects() {
           </div>
         </div>
 
-        {items.map((p, i) => (
+        {items.map((p) => (
           <a
             key={p.id}
             className={`project-row${active?.id === p.id ? ' is-active' : ''}`}
@@ -117,7 +117,6 @@ export default function Projects() {
             onMouseEnter={() => setActive(p)}
             onFocus={() => setActive(p)}
           >
-            <span className="project-row__index">{String(i + 1).padStart(2, '0')}</span>
             <span className="project-row__main">
               <span className="project-row__title">{p.title}</span>
               <span className="project-row__desc">{p.description}</span>
@@ -126,7 +125,7 @@ export default function Projects() {
             <img className="project-row__thumb" src={p.image} alt="" loading="lazy" decoding="async" />
             <span className="project-row__year">{p.year}</span>
             <span className="project-row__arrow" aria-hidden="true">
-              <img src={icons.arrowDark} alt="" />
+              <img src={icons.arrowWhite} alt="" />
             </span>
           </a>
         ))}

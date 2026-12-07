@@ -4,6 +4,7 @@ import { scrollToTarget } from '../lib/lenis'
 
 interface Props {
   brief: string[]
+  onToggle: (id: string) => void
 }
 
 type Status = 'idle' | 'ok' | 'err'
@@ -15,14 +16,20 @@ const MONTHS_FR = [
 const WEEKDAYS_FR = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
 
 /** Contact : réservation (simulation front) + formulaire validé. */
-export default function Contact({ brief }: Props) {
+export default function Contact({ brief, onToggle }: Props) {
   const { contact } = askane
 
   /* ----- Calendrier ----- */
   const today = useMemo(() => new Date(), [])
   const [monthOffset, setMonthOffset] = useState(0)
-  const [selectedDay, setSelectedDay] = useState<number | null>(null)
-  const [slot, setSlot] = useState<string | null>(null)
+  // Référence : jour 8 sélectionné + créneau 11:00 au premier affichage.
+  const [selectedDay, setSelectedDay] = useState<number | null>(() => {
+    const now = new Date()
+    const day8 = new Date(now.getFullYear(), now.getMonth(), 8)
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+    return day8 >= todayStart ? 8 : null
+  })
+  const [slot, setSlot] = useState<string | null>('11:00')
   const [confirmed, setConfirmed] = useState(false)
 
   const viewDate = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1)
@@ -107,6 +114,35 @@ export default function Contact({ brief }: Props) {
         <p className="contact__sub">{contact.sub}</p>
       </div>
 
+      <div className="contact__quick reveal" aria-label="Ajouter un service au brief">
+        {askane.services.items.map((s) => {
+          const on = brief.includes(s.id)
+          return (
+            <button
+              key={s.id}
+              type="button"
+              className={`quick-item${on ? ' is-selected' : ''}`}
+              aria-pressed={on}
+              onClick={() => onToggle(s.id)}
+            >
+              <span className="quick-item__cat">{s.category}</span>
+              <span className="quick-item__name">{s.title}</span>
+              <span className="quick-item__meta">
+                <span className="quick-item__from">à partir de</span>
+                <span className="quick-item__price">
+                  {s.price}
+                  {s.priceSuffix}
+                </span>
+                <span className="quick-item__time">{s.time}</span>
+              </span>
+              <span className="quick-item__plus" aria-hidden="true">
+                <img src={icons.plus} alt="" />
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
       <div className="contact__grid">
         {/* ---------- Réservation ---------- */}
         <div className="booking reveal">
@@ -137,7 +173,7 @@ export default function Contact({ brief }: Props) {
               <img src={icons.arrowDark} alt="" aria-hidden="true" />
             </button>
             <span className="booking__month-label">
-              {MONTHS_FR[month]} {year}
+              {MONTHS_FR[month].charAt(0).toUpperCase() + MONTHS_FR[month].slice(1)} {year}
             </span>
             <button
               type="button"

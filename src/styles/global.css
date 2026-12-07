@@ -1,0 +1,279 @@
+/* ==========================================================================
+   NOIR CHAMPAGNE — design tokens, reset & base typography
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --ink: #0a0a0a;
+  --ink-2: #0d0d0d;
+  --charcoal: #131313;
+  --smoke: #191919;
+  --line: rgba(232, 228, 220, 0.12);
+  --line-strong: rgba(232, 228, 220, 0.24);
+  --bone: #e8e4dc;
+  --bone-dim: #a8a297;
+  --muted: #757067;
+  --gold: #c9a96a;
+  --gold-soft: #dcc795;
+  --gold-deep: #96793f;
+
+  /* Type */
+  --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', 'Times New Roman', serif;
+  --sans: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
+
+  --fs-hero: clamp(3.4rem, 13.5vw, 12.5rem);
+  --fs-display: clamp(2.6rem, 7.5vw, 6.75rem);
+  --fs-title: clamp(1.9rem, 4vw, 3.6rem);
+  --fs-lead: clamp(1.25rem, 2.1vw, 1.85rem);
+  --fs-body: clamp(0.975rem, 0.55vw + 0.85rem, 1.125rem);
+  --fs-label: clamp(0.625rem, 0.4vw + 0.55rem, 0.75rem);
+
+  /* Layout */
+  --pad: clamp(1.25rem, 4.5vw, 4.5rem);
+  --nav-h: clamp(4rem, 6vw, 5rem);
+  --max: 1720px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur: 0.7s;
+}
+
+/* Reset ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  font-weight: 340;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img,
+picture,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--smoke);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-deep);
+}
+
+/* Focus ------------------------------------------------------------------ */
+
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 1px;
+}
+
+/* Base typography -------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.serif {
+  font-family: var(--serif);
+}
+
+.italic {
+  font-style: italic;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.label {
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  font-weight: 450;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.label--gold {
+  color: var(--gold);
+}
+
+/* Shared layout ---------------------------------------------------------- */
+
+.section {
+  position: relative;
+  padding: clamp(5rem, 12vh, 9rem) var(--pad);
+}
+
+.section__inner {
+  max-width: var(--max);
+  margin-inline: auto;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+}
+
+.section-head__index {
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  flex: none;
+}
+
+.section-head__title {
+  font-family: var(--serif);
+  font-size: var(--fs-label);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  font-weight: 450;
+}
+
+.section-head__aside {
+  margin-left: auto;
+  max-width: 34ch;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+  text-align: right;
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .section-head__aside {
+    display: block;
+  }
+}
+
+/* Reveal helpers — initial states are set by GSAP, not CSS, so content
+   remains visible if JavaScript never runs. */
+
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Skip link -------------------------------------------------------------- */
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 300;
+  padding: 0.6rem 1rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 550;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateY(-220%);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Reduced motion safety net --------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

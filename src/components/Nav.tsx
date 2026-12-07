@@ -1,128 +1,106 @@
 import { useEffect, useRef, useState } from 'react'
-import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
-import { nav, site } from '../content/site'
-import { formatKulTime } from '../lib/time'
-import { scrollToTarget } from '../lib/lenis'
-import Magnetic from './Magnetic'
+import { askane, icons } from '../content/askane'
+import { scrollToTarget, stopScroll, startScroll } from '../lib/lenis'
 
-interface Props {
-  menuOpen: boolean
-  onToggleMenu: () => void
-  activeSection: string
-}
+const links = [
+  { href: '#projets', label: 'Projets' },
+  { href: '#offres', label: 'Offres' },
+  { href: '#contact', label: 'Contact' },
+]
 
-function formatClock(): string {
-  return formatKulTime()
-}
-
-export default function Nav({ menuOpen, onToggleMenu, activeSection }: Props) {
-  const navRef = useRef<HTMLElement>(null)
-  const indicatorRef = useRef<HTMLDivElement>(null)
+export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
-  const [clock, setClock] = useState(formatClock)
+  const [open, setOpen] = useState(false)
+  const wasOpen = useRef(false)
 
-  const active = nav.find((item) => item.id === activeSection) ?? nav[0]
+  const go = (href: string) => (e: React.MouseEvent) => {
+    e.preventDefault()
+    setOpen(false)
+    scrollToTarget(href)
+  }
 
-  /* Background + hide-on-scroll --------------------------------------- */
-  useGSAP(
-    () => {
-      const el = navRef.current
-      if (!el) return
-
-      const yTo = gsap.quickTo(el, 'yPercent', {
-        duration: 0.55,
-        ease: 'power3.out',
-      })
-
-      ScrollTrigger.create({
-        start: 64,
-        end: 'max',
-        onToggle: (self) => setScrolled(self.isActive),
-        onUpdate: (self) => {
-          if (menuOpen) return
-          if (self.direction === 1 && self.scroll() > 320) yTo(-105)
-          else yTo(0)
-        },
-      })
-
-      return () => {
-        yTo(0)
-      }
-    },
-    { dependencies: [menuOpen] },
-  )
-
-  /* Never hide while the menu is open ---------------------------------- */
   useEffect(() => {
-    if (menuOpen && navRef.current) {
-      gsap.to(navRef.current, { yPercent: 0, duration: 0.4, ease: 'power3.out' })
-    }
-  }, [menuOpen])
-
-  /* Section indicator swap --------------------------------------------- */
-  useEffect(() => {
-    if (!indicatorRef.current) return
-    gsap.fromTo(
-      indicatorRef.current,
-      { y: 14, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out' },
-    )
-  }, [activeSection])
-
-  /* Local clock ---------------------------------------------------------- */
-  useEffect(() => {
-    const id = window.setInterval(() => setClock(formatKulTime()), 20_000)
-    return () => window.clearInterval(id)
+    const onScroll = () => setScrolled(window.scrollY > 48)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    if (open) {
+      stopScroll()
+      document.body.style.overflow = 'hidden'
+    } else if (wasOpen.current) {
+      // Ne relâche le scroll que si le menu était ouvert (jamais au montage :
+      // le préchargeur détient encore le scroll à ce moment-là).
+      document.body.style.overflow = ''
+      startScroll()
+    }
+    wasOpen.current = open
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
   return (
-    <header
-      ref={navRef}
-      className={`nav${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}
-    >
-      <button
-        className="nav__logo"
-        onClick={() => scrollToTarget(0)}
-        aria-label={`${site.name} — back to top`}
-      >
-        A<span className="gold-slash">/</span>M
-      </button>
+    <>
+      <header className={`nav${open ? ' menu-open' : ''}${scrolled ? ' is-scrolled' : ''}`}>
+        <div className="nav__inner">
+          <a className="nav__logo" href="#home" onClick={go('#home')} aria-label={askane.name}>
+            Askane<sup>®</sup>
+          </a>
 
-      <div className="nav__status" aria-hidden="true">
-        <span className="nav__status-dot" />
-        <span>{site.availability}</span>
-      </div>
+          <nav className="nav__links" aria-label="Navigation principale">
+            {links.map((l) => (
+              <a key={l.href} className="nav__link" href={l.href} onClick={go(l.href)}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
 
-      <div className="nav__right">
-        <div
-          className="nav__section-indicator"
-          ref={indicatorRef}
-          aria-live="polite"
-        >
-          <span className="nav__section-index">{active.index}</span>
-          <span className="nav__section-name">{active.label}</span>
-        </div>
-
-        <span className="nav__time" aria-label="Local time in Kuala Lumpur">
-          KUL {clock}
-        </span>
-
-        <Magnetic strength={0.25}>
-          <button
-            className="nav__menu-btn"
-            onClick={onToggleMenu}
-            aria-expanded={menuOpen}
-            aria-controls="site-menu"
-            data-cursor="link"
-          >
-            <span className="menu-label">
-              <span>{menuOpen ? 'Close' : 'Menu'}</span>
-              <span>{menuOpen ? 'Close' : 'Menu'}</span>
-            </span>
-            <span className="nav__menu-lines" aria-hidden="true" />
+          <button type="button" className="btn btn--dark nav__cta" onClick={go('#contact')}>
+            <span>{askane.hero.cta1}</span>
+            <img className="btn__icon" src={icons.arrowWhite} alt="" aria-hidden="true" />
           </button>
-        </Magnetic>
+
+          <button
+            type="button"
+            className="nav__burger"
+            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+      </header>
+
+      <div className={`menu${open ? ' is-open' : ''}`} aria-hidden={!open}>
+        <nav className="menu__links" aria-label="Menu mobile">
+          <a className="menu__link" href="#home" onClick={go('#home')}>
+            <span>00</span>Accueil
+          </a>
+          {links.map((l, i) => (
+            <a key={l.href} className="menu__link" href={l.href} onClick={go(l.href)}>
+              <span>0{i + 1}</span>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <button type="button" className="btn btn--dark menu__cta" onClick={go('#contact')}>
+          <span>{askane.hero.cta1}</span>
+          <img className="btn__icon" src={icons.arrowWhite} alt="" aria-hidden="true" />
+        </button>
+        <div className="menu__foot">
+          <span>{askane.tagline}</span>
+          <span>Paris · FR</span>
+        </div>
       </div>
-    </header>
+    </>
   )
 }

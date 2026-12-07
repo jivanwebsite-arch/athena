@@ -1,185 +1,117 @@
 import { useRef } from 'react'
-import { gsap, useGSAP } from '../lib/gsap'
-import { startScroll, stopScroll } from '../lib/lenis'
-import { site } from '../content/site'
+import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap'
+import { askane } from '../content/askane'
 
 interface Props {
-  onComplete: () => void
-  reducedMotion: boolean
+  onDone: () => void
 }
 
-/**
- * Cinematic opening: counter + name reveal, then a curtain lift that
- * hands off to the hero entrance timeline.
- */
-export default function Preloader({ onComplete, reducedMotion }: Props) {
+/** Écran de chargement — monogramme Askane + barre de progression. */
+export default function Preloader({ onDone }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
-  const nameRef = useRef<HTMLDivElement>(null)
-  const roleRef = useRef<HTMLSpanElement>(null)
-  const fillRef = useRef<HTMLDivElement>(null)
-  const percentRef = useRef<HTMLSpanElement>(null)
-  const exitingRef = useRef(false)
-  const doneRef = useRef(false)
+  const fired = useRef(false)
 
   const finish = () => {
-    if (exitingRef.current) return
-    exitingRef.current = true
+    if (fired.current || !rootRef.current) return
+    fired.current = true
+    const el = rootRef.current
 
-    if (reducedMotion) {
-      gsap.to(rootRef.current, {
+    if (prefersReducedMotion()) {
+      gsap.to(el, {
         autoAlpha: 0,
-        duration: 0.35,
+        duration: 0.4,
         onComplete: () => {
-          rootRef.current?.remove()
-          if (!doneRef.current) {
-            doneRef.current = true
-            startScroll()
-            onComplete()
-          }
+          el.remove()
+          onDone()
         },
       })
       return
     }
 
-    // Signal the hero entrance just before the curtain starts lifting
-    if (!doneRef.current) {
-      doneRef.current = true
-      startScroll()
-      onComplete()
-    }
-
     gsap
       .timeline({
-        onComplete: () => rootRef.current?.remove(),
+        onComplete: () => {
+          el.remove()
+          onDone()
+        },
+      })
+      .to('.preloader__mark .char', {
+        yPercent: -120,
+        duration: 0.6,
+        stagger: 0.03,
+        ease: 'power3.in',
       })
       .to(
-        rootRef.current,
-        {
-          clipPath: 'inset(0 0 100% 0)',
-          duration: 1.05,
-          ease: 'power4.inOut',
-        },
-        0,
-      )
-      .to(
-        rootRef.current,
-        {
-          yPercent: -6,
-          duration: 1.05,
-          ease: 'power4.inOut',
-        },
-        0,
+        el,
+        { yPercent: -100, duration: 0.8, ease: 'power4.inOut' },
+        '-=0.25',
       )
   }
 
   useGSAP(
     () => {
-      stopScroll()
+      const skip = () => finish()
+      window.addEventListener('keydown', skip, { once: true })
+      window.addEventListener('pointerdown', skip, { once: true })
 
-      if (reducedMotion) {
-        const t = window.setTimeout(finish, 250)
-        return () => window.clearTimeout(t)
+      if (prefersReducedMotion()) {
+        const t = window.setTimeout(finish, 400)
+        return () => {
+          window.clearTimeout(t)
+          window.removeEventListener('keydown', skip)
+          window.removeEventListener('pointerdown', skip)
+        }
       }
 
-      const chars = nameRef.current?.querySelectorAll('.char') ?? []
-      const counter = { value: 0 }
+      const chars = rootRef.current?.querySelectorAll('.char') ?? []
+      gsap.set(chars, { yPercent: 115 })
+      const counter = { v: 0 }
 
-      const tl = gsap.timeline({
-        delay: 0.15,
-        onComplete: finish,
-      })
+      const tl = gsap.timeline()
 
-      tl.to(
-        chars,
-        {
-          y: 0,
-          duration: 1,
-          ease: 'power4.out',
-          stagger: 0.035,
-        },
-        0,
-      )
+      tl.to(chars, { yPercent: 0, duration: 0.7, stagger: 0.04, ease: 'power3.out' }, 0)
         .to(
-          roleRef.current,
-          { opacity: 1, duration: 0.8, ease: 'power2.out' },
-          0.55,
-        )
-        .to(
-          fillRef.current,
-          { scaleX: 1, duration: 1.7, ease: 'power2.inOut' },
+          '.preloader__bar-fill',
+          { scaleX: 1, duration: 1.5, ease: 'power2.inOut' },
           0.1,
         )
         .to(
           counter,
           {
-            value: 100,
-            duration: 1.7,
+            v: 100,
+            duration: 1.5,
             ease: 'power2.inOut',
             onUpdate: () => {
-              if (percentRef.current) {
-                percentRef.current.textContent = String(
-                  Math.round(counter.value),
-                )
-              }
+              const el = rootRef.current?.querySelector('.preloader__count')
+              if (el) el.textContent = `${Math.round(counter.v)}%`
             },
           },
           0.1,
         )
-
-      const skip = () => {
-        if (!exitingRef.current) tl.progress(1)
-      }
-      window.addEventListener('click', skip, { once: true })
-      window.addEventListener('keydown', skip, { once: true })
+        .add(finish, '+=0.15')
 
       return () => {
-        window.removeEventListener('click', skip)
-        window.removeEventListener('keydown', skip)
         tl.kill()
+        window.removeEventListener('keydown', skip)
+        window.removeEventListener('pointerdown', skip)
       }
     },
-    { scope: rootRef, dependencies: [reducedMotion] },
+    { scope: rootRef },
   )
 
-  const letters = site.name.split('')
-
   return (
-    <div
-      ref={rootRef}
-      className="preloader"
-      aria-hidden="true"
-      style={{ clipPath: 'inset(0 0 0 0)' }}
-    >
-      <div className="preloader__top">
-        <span className="preloader__monogram">{site.monogram}</span>
-        <span className="label">Portfolio — 2026</span>
-      </div>
-
-      <div className="preloader__center">
-        <div className="preloader__name" ref={nameRef}>
-          {letters.map((ch, i) => (
-            <span className="char" key={`${ch}-${i}`} style={{ transform: 'translateY(110%)' }}>
-              {ch === ' ' ? '\u00A0' : ch}
-            </span>
-          ))}
-        </div>
-        <span className="preloader__role" ref={roleRef}>
-          {site.role}
-        </span>
-      </div>
-
-      <div className="preloader__bottom">
-        <div className="preloader__bar">
-          <div className="preloader__bar-fill" ref={fillRef} />
-        </div>
-        <div className="preloader__meta">
-          <span className="preloader__percent">
-            <span ref={percentRef}>0</span>
-            <span className="gold">%</span>
+    <div className="preloader" ref={rootRef} role="status" aria-label="Chargement">
+      <div className="preloader__mark" aria-hidden="true">
+        {askane.wordmark.replace('®', '').split('').map((ch, i) => (
+          <span className="char" key={i}>
+            {ch}
           </span>
-          <span className="preloader__hint">Loading experience</span>
-        </div>
+        ))}
       </div>
+      <div className="preloader__bar">
+        <div className="preloader__bar-fill" />
+      </div>
+      <span className="preloader__count">0%</span>
     </div>
   )
 }

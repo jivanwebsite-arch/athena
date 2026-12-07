@@ -1,67 +1,47 @@
-import { useRef } from 'react'
-import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap'
-import { testimonials } from '../content/site'
+import { askane } from '../content/askane'
 
-/**
- * Client quotes — placeholder content (see site.ts). To remove this
- * section entirely, delete <Testimonials /> from App.tsx.
- */
 export default function Testimonials() {
-  const rootRef = useRef<HTMLElement>(null)
-
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return
-      gsap.from('.testimonial', {
-        autoAlpha: 0,
-        y: 44,
-        duration: 1,
-        ease: 'power3.out',
-        stagger: 0.12,
-        scrollTrigger: {
-          trigger: '.testimonials__grid',
-          start: 'top 78%',
-          once: true,
-        },
-      })
-    },
-    { scope: rootRef },
-  )
-
-  if (!testimonials.length) return null
-
+  const { testimonials } = askane
   return (
     <section
       className="section testimonials"
-      id="testimonials"
-      ref={rootRef}
-      aria-labelledby="testimonials-title"
+      id="temoignages"
+      aria-labelledby="temoignages-title"
     >
-      <div className="section__inner">
-        <header className="section-head">
-          <span className="section-head__index">—</span>
-          <h2 className="section-head__title" id="testimonials-title">
-            Kind words
-          </h2>
-          <p className="section-head__aside">
-            What collaborators say after launch day.
-          </p>
-        </header>
+      <div className="testimonials__head reveal">
+        <h2 className="testimonials__title" id="temoignages-title">
+          {testimonials.title}
+        </h2>
+      </div>
 
-        <div className="testimonials__grid">
-          {testimonials.map((item) => (
-            <blockquote className="testimonial" key={item.name}>
-              <span className="testimonial__mark" aria-hidden="true">
-                “
-              </span>
-              <p className="testimonial__quote">{item.quote}</p>
-              <footer className="testimonial__author">
-                <cite className="testimonial__name">{item.name}</cite>
-                <span className="testimonial__role">{item.role}</span>
-              </footer>
-            </blockquote>
-          ))}
-        </div>
+      <div className="testimonials__grid">
+        {testimonials.items.map((t) => (
+          <figure className="t-card reveal" key={t.name}>
+            {t.image ? (
+              <div className="t-card__media">
+                <img src={t.image} alt={t.imageAlt ?? ''} loading="lazy" decoding="async" />
+              </div>
+            ) : null}
+            <div className="t-card__body">
+              <blockquote className="t-card__quote">{t.quote}</blockquote>
+              <figcaption className="t-card__author">
+                <span>
+                  <span className="t-card__name">{t.name}</span>
+                  <span className="t-card__role">{t.role}</span>
+                </span>
+                {t.logo ? (
+                  <img
+                    className="t-card__logo"
+                    src={t.logo}
+                    alt={t.logoAlt ?? ''}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : null}
+              </figcaption>
+            </div>
+          </figure>
+        ))}
       </div>
     </section>
   )

@@ -107,7 +107,7 @@ const counts = {
   buttons: root.querySelectorAll('button').length,
   preloader: root.querySelectorAll('.preloader').length,
   nav: root.querySelectorAll('.nav').length,
-  heroChars: root.querySelectorAll('.hero__name .char').length,
+  heroChars: root.querySelectorAll('.hero__title .char').length,
 }
 
 console.log('render:', JSON.stringify(counts))

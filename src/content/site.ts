@@ -72,6 +72,15 @@ export const site = {
     'cinematic',
     ' digital experiences — art direction, motion and engineering, held to the same standard.',
   ],
+  /**
+   * Hero headline — two beats (Askane-style): line 1 plain,
+   * line 2 italic gold. The eyebrow sits above it.
+   */
+  hero: {
+    eyebrow: 'Creative Developer & Digital Art Director',
+    titleLine1: 'Art directed by eye.',
+    titleLine2: 'Engineered to the pixel.',
+  },
   location: 'Kuala Lumpur, Malaysia',
   timezone: 'Asia/Kuala_Lumpur',
   availability: 'Available for select projects — Q1 2027',

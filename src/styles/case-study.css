@@ -168,7 +168,7 @@
 
 .cs-meta__val--tags {
   font-family: var(--sans);
-  font-size: 0.8rem;
+  font-size: var(--fs-meta);
   color: var(--bone-dim);
   letter-spacing: 0.04em;
 }

@@ -4,18 +4,16 @@
    ========================================================================== */
 
 :root {
-  --paper: #141414;
-  --paper-2: #1a1a19;
-  --paper-rgb: 20, 20, 20;
-  --ink: #f0ece4;
+  --paper: #f2efe8;
+  --paper-2: #eae6dd;
+  --ink: #141414;
   --ink-2: #1b1e20;
   --ink-3: #26292b;
-  --card: #1d1d1b;
   --white: #ffffff;
-  --muted: #9b958a;
-  --muted-2: #837d73;
-  --line: rgba(240, 236, 228, 0.14);
-  --line-strong: rgba(240, 236, 228, 0.32);
+  --muted: #6b675f;
+  --muted-2: #8a857c;
+  --line: rgba(20, 20, 20, 0.14);
+  --line-strong: rgba(20, 20, 20, 0.3);
   --line-dark: rgba(255, 255, 255, 0.16);
   --grad: linear-gradient(90deg, #ff8a3d 0%, #ff4fa0 100%);
   --grad-135: linear-gradient(135deg, #ff8a3d 0%, #ff4fa0 100%);
@@ -121,7 +119,7 @@ ol {
   border-radius: 62.4375rem;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8a857c;
+  background: var(--ink-3);
 }
 
 :focus-visible {
@@ -210,24 +208,21 @@ h4 {
 }
 
 .btn--dark {
-  background: #000000;
+  background: var(--ink-2);
   color: var(--white);
-  border: 0.0625rem solid rgba(255, 255, 255, 0.16);
 }
 .btn--dark:hover {
-  background: #171717;
-  border-color: rgba(255, 255, 255, 0.34);
+  background: #31363a;
 }
 
 .btn--light {
-  background: var(--ink);
-  color: var(--paper);
-  border: 0.0625rem solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  border: 0.0625rem solid var(--line);
 }
 .btn--light:hover {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #141414;
+  border-color: var(--line-strong);
+  background: #fbfaf7;
 }
 
 .btn--outline {

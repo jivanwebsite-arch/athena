@@ -73,7 +73,7 @@
 }
 
 .nav.is-scrolled {
-  background: rgba(20, 20, 20, 0.85);
+  background: rgba(242, 239, 232, 0.88);
   backdrop-filter: blur(0.75rem);
   -webkit-backdrop-filter: blur(0.75rem);
   box-shadow: inset 0 -0.0625rem 0 var(--line);
@@ -154,7 +154,7 @@
   padding: 0.65rem;
   border: 0.0625rem solid var(--line);
   border-radius: var(--radius-pill);
-  background: var(--card);
+  background: var(--white);
 }
 
 .nav__burger span {

@@ -559,7 +559,7 @@
 .expertise__desc {
   color: var(--bone-dim);
   max-width: 52ch;
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   line-height: 1.65;
 }
 
@@ -571,7 +571,7 @@
 }
 
 .expertise__tag {
-  font-size: 0.65rem;
+  font-size: var(--fs-tag);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -816,7 +816,7 @@
 .project__desc {
   color: var(--bone-dim);
   max-width: 46ch;
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   line-height: 1.65;
 }
 
@@ -831,7 +831,7 @@
   gap: 1rem;
   padding: 0.65rem 0;
   border-bottom: 1px solid var(--line);
-  font-size: 0.8rem;
+  font-size: var(--fs-meta);
 }
 
 .project__meta-key {
@@ -1012,7 +1012,7 @@
   position: relative;
   padding-left: 1.4rem;
   color: var(--bone-dim);
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   line-height: 1.6;
 }
 
@@ -1213,7 +1213,7 @@
   padding-bottom: 0.55rem;
   border-bottom: 1px solid var(--line);
   font-family: var(--serif);
-  font-size: 1.3rem;
+  font-size: var(--fs-inline);
   color: var(--bone-dim);
   transition: color 0.35s, border-color 0.35s, padding-left 0.45s var(--ease-out);
 }
@@ -1260,7 +1260,7 @@
 
 .contact__detail {
   color: var(--bone-dim);
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   line-height: 1.7;
 }
 
@@ -1269,7 +1269,7 @@
   color: var(--bone);
   font-weight: 450;
   font-family: var(--serif);
-  font-size: 1.25rem;
+  font-size: var(--fs-inline);
   font-style: italic;
   margin-top: 0.2rem;
 }
@@ -1345,7 +1345,7 @@
   font-family: var(--serif);
   text-transform: none;
   letter-spacing: 0;
-  font-size: 1rem;
+  font-size: var(--fs-inline);
   color: var(--bone-dim);
 }
 

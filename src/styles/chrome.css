@@ -312,7 +312,7 @@
 .nav__section-name {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: var(--fs-nav-name);
   color: var(--bone-dim);
 }
 

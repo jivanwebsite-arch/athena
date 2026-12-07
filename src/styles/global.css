@@ -27,6 +27,12 @@
   --fs-lead: clamp(1.25rem, 2.1vw, 1.85rem);
   --fs-body: clamp(0.975rem, 0.55vw + 0.85rem, 1.125rem);
   --fs-label: clamp(0.625rem, 0.4vw + 0.55rem, 0.75rem);
+  /* Secondary scale — every type size is fluid (vw-based), no fixed px/rem */
+  --fs-sm: clamp(0.9rem, 0.3vw + 0.8rem, 1.05rem);
+  --fs-meta: clamp(0.75rem, 0.25vw + 0.68rem, 0.875rem);
+  --fs-tag: clamp(0.625rem, 0.18vw + 0.57rem, 0.72rem);
+  --fs-inline: clamp(1.05rem, 0.5vw + 0.9rem, 1.45rem);
+  --fs-nav-name: clamp(0.95rem, 0.35vw + 0.85rem, 1.15rem);
 
   /* Layout */
   --pad: clamp(1.25rem, 4.5vw, 4.5rem);
@@ -70,6 +76,8 @@ body {
   font-family: var(--sans);
   font-size: var(--fs-body);
   font-weight: 340;
+  /* Only real font styles render — no synthetic obliques/fake bolds */
+  font-synthesis: none;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -214,7 +222,7 @@ h4 {
 .section-head__aside {
   margin-left: auto;
   max-width: 34ch;
-  font-size: 0.85rem;
+  font-size: var(--fs-meta);
   color: var(--muted);
   line-height: 1.6;
   text-align: right;
@@ -253,7 +261,7 @@ h4 {
   padding: 0.6rem 1rem;
   background: var(--gold);
   color: var(--ink);
-  font-size: 0.8rem;
+  font-size: var(--fs-meta);
   font-weight: 550;
   letter-spacing: 0.08em;
   text-transform: uppercase;

@@ -76,7 +76,7 @@ export default function App() {
         <Scores />
         <Team />
         <Testimonials />
-        <Contact brief={brief} />
+        <Contact brief={brief} onToggle={toggleBrief} />
         <Referral />
       </main>
       <Footer />

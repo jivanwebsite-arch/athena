@@ -12,11 +12,13 @@ import ScrollProgress from './components/ScrollProgress'
 import Nav from './components/Nav'
 import MenuOverlay from './components/MenuOverlay'
 import Hero from './components/sections/Hero'
+import TrustBar from './components/TrustBar'
 import About from './components/sections/About'
 import Marquee from './components/sections/Marquee'
 import Expertise from './components/sections/Expertise'
 import Work from './components/sections/Work'
 import Experience from './components/sections/Experience'
+import Testimonials from './components/Testimonials'
 import Contact from './components/sections/Contact'
 import Footer from './components/Footer'
 import CaseStudy from './components/CaseStudy'
@@ -131,11 +133,13 @@ export default function App() {
           onActiveSection={setActiveSection}
           reducedMotion={prefersReducedMotion()}
         />
+        <TrustBar />
         <About onActiveSection={setActiveSection} />
         <Marquee />
         <Expertise onActiveSection={setActiveSection} />
         <Work onActiveSection={setActiveSection} onOpenProject={openProject} />
         <Experience onActiveSection={setActiveSection} />
+        <Testimonials />
         <Contact onActiveSection={setActiveSection} />
       </main>
 

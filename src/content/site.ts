@@ -403,6 +403,40 @@ export const awards = [
   'CSS Design Awards — Best Innovation',
 ]
 
+/* PLACEHOLDER — replace with real collaborators/clients, or delete the
+   array (and the <TrustBar /> in App.tsx) to remove the section. */
+export const clients = [
+  'Maison Lumière',
+  'Atelier Kestrel',
+  'Nocturne',
+  'Verdant',
+  'Studio Noir',
+  'Halcyon Digital',
+]
+
+/* PLACEHOLDER — replace with real quotes, or delete the array (and the
+   <Testimonials /> section in App.tsx) to remove it. */
+export const testimonials = [
+  {
+    quote:
+      'The site feels like nothing else in our category — every scroll is considered, and the craft shows in every pixel.',
+    name: 'Camille Rousseau',
+    role: 'Brand Director, Maison Lumière',
+  },
+  {
+    quote:
+      'Rare to find someone who can hold both the art direction and the engineering to this standard. Our launch sold through in eleven days.',
+    name: 'Jonas Berg',
+    role: 'Founder, Nocturne Audio',
+  },
+  {
+    quote:
+      'Precision, taste and zero drama. The archive became the best business-development tool we own.',
+    name: 'Inês Carvalho',
+    role: 'Partner, Atelier Kestrel',
+  },
+]
+
 export const contact = {
   eyebrow: 'Contact',
   headline: ['Let’s make something', 'unforgettable.'],

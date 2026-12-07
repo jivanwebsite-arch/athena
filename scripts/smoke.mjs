@@ -114,7 +114,7 @@ console.log('render:', JSON.stringify(counts))
 if (counts.preloader !== 0) {
   errors.push('preloader did not finish/remove within 4s')
 }
-if (counts.sections !== 6 || counts.h1 !== 1) {
+if (counts.sections !== 7 || counts.h1 !== 1) {
   errors.push('unexpected structure counts')
 }
 console.log(errors.length ? `ERRORS (${errors.length}):` : 'NO RUNTIME ERRORS')

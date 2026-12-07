@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { useSectionTracking } from '../../hooks/useSectionTracking'
 import { projects, site } from '../../content/site'
+import { scrollToTarget } from '../../lib/lenis'
 import WebGLPortrait from '../WebGLPortrait'
 
 interface Props {
@@ -37,6 +38,7 @@ export default function Hero({ ready, onActiveSection, reducedMotion }: Props) {
           '.hero__eyebrow',
           '.hero__role-row',
           '.hero__statement',
+          '.hero__ctas',
           '.hero__foot',
         ],
         { autoAlpha: 0, y: 28 },
@@ -91,7 +93,8 @@ export default function Hero({ ready, onActiveSection, reducedMotion }: Props) {
         .to('.hero__frame-offset', { autoAlpha: 1, scale: 1, duration: 1, ease: 'power3.out' }, 1)
         .to('.hero__role-row', { autoAlpha: 1, y: 0, duration: 0.9 }, 0.75)
         .to('.hero__statement', { autoAlpha: 1, y: 0, duration: 0.95 }, 0.9)
-        .to('.hero__foot', { autoAlpha: 1, y: 0, duration: 0.95 }, 1.0)
+        .to('.hero__ctas', { autoAlpha: 1, y: 0, duration: 0.9 }, 1.05)
+        .to('.hero__foot', { autoAlpha: 1, y: 0, duration: 0.95 }, 1.15)
         .to('.hero__availability', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 1.25)
 
       return () => {
@@ -134,6 +137,26 @@ export default function Hero({ ready, onActiveSection, reducedMotion }: Props) {
               i === 1 ? <em key={i}>{part}</em> : part,
             )}
           </p>
+
+          <div className="hero__ctas">
+            <button
+              type="button"
+              className="btn-line btn-solid"
+              data-cursor="link"
+              onClick={() => scrollToTarget('#work')}
+            >
+              <span>Selected work</span>
+              <span aria-hidden="true">↓</span>
+            </button>
+            <a
+              className="btn-line"
+              href={`mailto:${site.email}`}
+              data-cursor="link"
+            >
+              <span>Start a project</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
 
         <div className="hero__visual">

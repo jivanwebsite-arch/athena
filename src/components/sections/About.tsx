@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { gsap, useGSAP, prefersReducedMotion } from '../../lib/gsap'
 import { useSectionTracking } from '../../hooks/useSectionTracking'
 import { about } from '../../content/site'
+import LensImage from '../LensImage'
 
 interface Props {
   onActiveSection: (id: string) => void
@@ -42,7 +43,7 @@ export default function About({ onActiveSection }: Props) {
       })
 
       gsap.fromTo(
-        '.about__image-wrap img',
+        '.about__image-wrap .lens-image__base, .about__image-wrap .lens-image__inner',
         { scale: 1.25, yPercent: -4 },
         {
           scale: 1.04,
@@ -120,14 +121,7 @@ export default function About({ onActiveSection }: Props) {
         <div className="about__body">
           <figure className="about__media">
             <div className="about__image-wrap">
-              <img
-                src={about.image}
-                alt={about.imageAlt}
-                loading="lazy"
-                decoding="async"
-                width={1200}
-                height={1500}
-              />
+              <LensImage src={about.image} alt={about.imageAlt} />
             </div>
             <figcaption className="about__image-caption">
               <span>The atelier</span>

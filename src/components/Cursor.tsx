@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion, isCoarsePointer } from '../lib/gsap'
 
-type CursorState = 'default' | 'link' | 'view'
+type CursorState = 'default' | 'link' | 'view' | 'lens'
 
 /**
  * Context-aware custom cursor — a champagne dot with a trailing ring that
@@ -51,10 +51,10 @@ export default function Cursor() {
       stateRef.current = next
       wrap.dataset.state = next
 
-      const scale = next === 'view' ? 2.3 : next === 'link' ? 1.55 : 1
+      const scale = next === 'view' ? 2.3 : next === 'link' ? 1.55 : next === 'lens' ? 0 : 1
       gsap.to(ring, { scale, duration: 0.45, ease: 'power3.out' })
       gsap.to(dot, {
-        scale: next === 'default' ? 1 : 0.55,
+        scale: next === 'default' ? 1 : next === 'lens' ? 1.7 : 0.55,
         duration: 0.45,
         ease: 'power3.out',
       })
@@ -66,7 +66,8 @@ export default function Cursor() {
     const onOver = (e: MouseEvent) => {
       const target = (e.target as Element | null)?.closest?.('[data-cursor]')
       const value = target?.getAttribute('data-cursor')
-      if (value === 'view' || value === 'link') setState(value)
+      if (value === 'view' || value === 'link' || value === 'lens')
+        setState(value)
       else if (
         (e.target as Element | null)?.closest?.('a, button, [role="button"]')
       )

@@ -21,23 +21,23 @@
   --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', 'Times New Roman', serif;
   --sans: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
 
-  --fs-hero: clamp(3.4rem, 13.5vw, 12.5rem);
-  --fs-display: clamp(2.6rem, 7.5vw, 6.75rem);
-  --fs-title: clamp(1.9rem, 4vw, 3.6rem);
-  --fs-lead: clamp(1.25rem, 2.1vw, 1.85rem);
-  --fs-body: clamp(0.975rem, 0.55vw + 0.85rem, 1.125rem);
-  --fs-label: clamp(0.625rem, 0.4vw + 0.55rem, 0.75rem);
+  --fs-hero: max(3.4rem, 13.5vw);
+  --fs-display: max(2.6rem, 7.5vw);
+  --fs-title: max(1.9rem, 4vw);
+  --fs-lead: max(1.25rem, 2.1vw);
+  --fs-body: max(0.975rem, 0.55vw + 0.85rem);
+  --fs-label: max(0.625rem, 0.4vw + 0.55rem);
   /* Secondary scale — every type size is fluid (vw-based), no fixed px/rem */
-  --fs-sm: clamp(0.9rem, 0.3vw + 0.8rem, 1.05rem);
-  --fs-meta: clamp(0.75rem, 0.25vw + 0.68rem, 0.875rem);
-  --fs-tag: clamp(0.625rem, 0.18vw + 0.57rem, 0.72rem);
-  --fs-inline: clamp(1.05rem, 0.5vw + 0.9rem, 1.45rem);
-  --fs-nav-name: clamp(0.95rem, 0.35vw + 0.85rem, 1.15rem);
+  --fs-sm: max(0.9rem, 0.3vw + 0.8rem);
+  --fs-meta: max(0.75rem, 0.25vw + 0.68rem);
+  --fs-tag: max(0.625rem, 0.18vw + 0.57rem);
+  --fs-inline: max(1.05rem, 0.5vw + 0.9rem);
+  --fs-nav-name: max(0.95rem, 0.35vw + 0.85rem);
 
   /* Layout */
-  --pad: clamp(1.25rem, 4.5vw, 4.5rem);
-  --nav-h: clamp(4rem, 6vw, 5rem);
-  --max: 1720px;
+  --pad: max(1.25rem, 4.5vw);
+  --nav-h: max(4rem, 6vw);
+  --max: 107.5rem;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -59,6 +59,10 @@ html {
   background: var(--ink);
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+  /* Viewport-scaled root: every rem on the page grows with the window,
+     so zooming out scales the whole composition proportionally
+     (floors at 16px — pixel-identical to the original below 1440px). */
+  font-size: max(16px, 1.1111vw);
 }
 
 html.lenis,
@@ -122,15 +126,15 @@ ol {
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 0.625rem;
 }
 ::-webkit-scrollbar-track {
   background: var(--ink);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--smoke);
-  border: 3px solid var(--ink);
-  border-radius: 999px;
+  border: 0.1875rem solid var(--ink);
+  border-radius: 62.4375rem;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--gold-deep);
@@ -139,9 +143,9 @@ ol {
 /* Focus ------------------------------------------------------------------ */
 
 :focus-visible {
-  outline: 1px solid var(--gold);
-  outline-offset: 4px;
-  border-radius: 1px;
+  outline: 0.0625rem solid var(--gold);
+  outline-offset: 0.25rem;
+  border-radius: 0.0625rem;
 }
 
 /* Base typography -------------------------------------------------------- */
@@ -185,7 +189,7 @@ h4 {
 
 .section {
   position: relative;
-  padding: clamp(5rem, 12vh, 9rem) var(--pad);
+  padding: max(5rem, 12vh) var(--pad);
 }
 
 .section__inner {
@@ -197,8 +201,8 @@ h4 {
   display: flex;
   align-items: baseline;
   gap: 1.5rem;
-  margin-bottom: clamp(2.5rem, 6vw, 5rem);
-  border-top: 1px solid var(--line);
+  margin-bottom: max(2.5rem, 6vw);
+  border-top: 0.0625rem solid var(--line);
   padding-top: 1.4rem;
 }
 
@@ -229,7 +233,7 @@ h4 {
   display: none;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 56.25rem) {
   .section-head__aside {
     display: block;
   }

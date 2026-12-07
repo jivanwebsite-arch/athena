@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { useSectionTracking } from '../../hooks/useSectionTracking'
-import { site } from '../../content/site'
+import { projects, site } from '../../content/site'
 import WebGLPortrait from '../WebGLPortrait'
 
 interface Props {
@@ -156,7 +156,9 @@ export default function Hero({ ready, onActiveSection, reducedMotion }: Props) {
         <div className="hero__foot-meta">
           <span>
             Selected work
-            <strong>04 Projects — 2024/26</strong>
+            <strong>
+              {String(projects.length).padStart(2, '0')} Projects — 2024/26
+            </strong>
           </span>
           <span>
             Local time

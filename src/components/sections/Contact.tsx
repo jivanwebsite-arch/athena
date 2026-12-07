@@ -170,6 +170,18 @@ export default function Contact({ onActiveSection }: Props) {
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               ))}
+              {site.resumeUrl && (
+                <a
+                  className="contact__social"
+                  href={site.resumeUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  data-cursor="link"
+                >
+                  <span>Résumé</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
 

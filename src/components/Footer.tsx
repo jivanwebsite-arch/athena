@@ -1,62 +1,105 @@
-import { nav, site } from '../content/site'
+import { askane } from '../content/askane'
 import { scrollToTarget } from '../lib/lenis'
-import Magnetic from './Magnetic'
-import { ArrowUp } from 'lucide-react'
 
-interface Props {
-  onBackToTop: () => void
-}
+const navLinks = [
+  { href: '#projets', label: 'Projets' },
+  { href: '#offres', label: 'Offres' },
+  { href: '#methode', label: 'Méthode' },
+  { href: '#contact', label: 'Contact' },
+]
 
-export default function Footer({ onBackToTop }: Props) {
-  const year = new Date().getFullYear()
+const projectLinks = askane.projects.items.slice(0, 4).map((p) => ({
+  href: p.url,
+  label: p.title,
+}))
+
+export default function Footer() {
+  const { footer } = askane
 
   return (
-    <footer className="footer">
+    <footer className="footer" id="footer">
       <div className="footer__inner">
-        <div className="footer__top">
-          <span className="footer__monogram" aria-hidden="true">
-            A<span>/</span>M
-          </span>
+        <div className="footer__top reveal">
+          <div>
+            <h2 className="footer__headline">{footer.headline}</h2>
+            <p className="footer__sub">{footer.sub}</p>
+          </div>
+          <button
+            type="button"
+            className="btn btn--light"
+            onClick={() => scrollToTarget('#contact')}
+          >
+            <span>{footer.cta}</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
 
-          <nav className="footer__nav" aria-label="Footer">
-            {nav.slice(1).map((item) => (
+        <div className="footer__cols reveal">
+          <div>
+            <p className="footer__col-title">{footer.navTitle}</p>
+            <nav className="footer__col-links" aria-label="Pied de page">
+              {navLinks.map((l) => (
+                <a
+                  key={l.href}
+                  className="footer__col-link"
+                  href={l.href}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollToTarget(l.href)
+                  }}
+                >
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div>
+            <p className="footer__col-title">{footer.projectsTitle}</p>
+            <div className="footer__col-links">
+              {projectLinks.map((l) => (
+                <a
+                  key={l.href}
+                  className="footer__col-link"
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="footer__col-title">{footer.legalTitle}</p>
+            <div className="footer__col-links">
               <a
-                key={item.id}
-                href={`#${item.id}`}
-                data-cursor="link"
-                onClick={(e) => {
-                  e.preventDefault()
-                  scrollToTarget(`#${item.id}`)
-                }}
+                className="footer__col-link"
+                href={askane.legalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {item.label}
+                Mentions légales
               </a>
-            ))}
-          </nav>
-
-          <Magnetic strength={0.35}>
-            <button
-              type="button"
-              className="back-to-top"
-              onClick={onBackToTop}
-              data-cursor="link"
-            >
-              <span>Back to top</span>
-              <ArrowUp aria-hidden="true" />
-            </button>
-          </Magnetic>
+            </div>
+          </div>
         </div>
 
         <div className="footer__bottom">
-          <span>
-            © {year} {site.name} — All rights reserved
-          </span>
-          <span>
-            Designed &amp; developed in <em>Kuala Lumpur</em>
-          </span>
-          <span>
-            Typeset in <em>Cormorant Garamond</em> &amp; <em>Inter</em>
-          </span>
+          <span>{footer.copyright}</span>
+          <button
+            type="button"
+            className="footer__back-top"
+            onClick={() => scrollToTarget('#home')}
+          >
+            <span>{footer.backTop}</span>
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+
+        <div className="footer__wordmark" aria-hidden="true">
+          {askane.wordmark}
         </div>
       </div>
     </footer>

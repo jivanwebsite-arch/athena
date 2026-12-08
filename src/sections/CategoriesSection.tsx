@@ -7,7 +7,7 @@ import { Link } from '../lib/router'
  */
 export default function CategoriesSection() {
   return (
-    <section className="section catlist" aria-labelledby="cats-title">
+    <section className="section catlist" id="topics" aria-labelledby="cats-title">
       <div className="catlist__head">
         <h2 className="catlist__title" id="cats-title" data-reveal-words>
           EXPLORE BY <em>topic</em>

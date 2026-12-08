@@ -39,6 +39,20 @@ export default function TenetsSection() {
             scrub: 0.7,
             invalidateOnRefresh: true,
             anticipatePin: 1,
+            onEnter: () => {
+              gsap.fromTo(
+                '.horizon__panel > *',
+                { y: 56, autoAlpha: 0 },
+                {
+                  y: 0,
+                  autoAlpha: 1,
+                  duration: 0.95,
+                  stagger: 0.09,
+                  ease: 'power3.out',
+                  overwrite: 'auto',
+                },
+              )
+            },
           },
         })
         return () => {
@@ -58,10 +72,11 @@ export default function TenetsSection() {
   )
 
   return (
-    <section className="horizon" ref={rootRef} aria-label="Classical tenets">
+    <section className="horizon" id="tenets" ref={rootRef} aria-label="Classical tenets">
       <div className="horizon__track" ref={trackRef}>
         {tenets.map((t, i) => (
           <article className="horizon__panel" key={t.latin}>
+            {i === 0 ? <span className="horizon__hint">Swipe →</span> : null}
             <div className="horizon__text">
               <span className="horizon__index">
                 {String(i + 1).padStart(2, '0')} / {String(tenets.length).padStart(2, '0')}

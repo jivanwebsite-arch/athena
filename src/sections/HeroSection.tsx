@@ -62,6 +62,7 @@ export default function HeroSection() {
           { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12 },
           0.95,
         )
+        tl.fromTo('.hero__lamp', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.4, ease: 'power1.inOut' }, 1.15)
         tl.fromTo('.hero__scroll', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 1.6)
       }
 
@@ -126,6 +127,23 @@ export default function HeroSection() {
           const gx = glow ? gsap.quickTo(glow, 'x', { duration: 1.4, ease: 'power3' }) : null
           const gy = glow ? gsap.quickTo(glow, 'y', { duration: 1.4, ease: 'power3' }) : null
 
+          /* The Lamp: page-space target (hero starts at page top, so
+             clientY + scrollY === position inside the stage). */
+          const stage = rootRef.current?.querySelector<HTMLElement>('.hero__stage')
+          let tx = window.innerWidth * 0.66
+          let ty = window.innerHeight * 0.36
+          let lx = tx
+          let ly = ty
+          let raf = 0
+          const tick = () => {
+            lx += (tx - lx) * 0.08
+            ly += (ty - ly) * 0.08
+            stage?.style.setProperty('--lx', `${lx.toFixed(1)}px`)
+            stage?.style.setProperty('--ly', `${ly.toFixed(1)}px`)
+            raf = requestAnimationFrame(tick)
+          }
+          raf = requestAnimationFrame(tick)
+
           const onMove = (e: MouseEvent) => {
             const nx = e.clientX / window.innerWidth - 0.5
             const ny = e.clientY / window.innerHeight - 0.5
@@ -137,9 +155,14 @@ export default function HeroSection() {
             cy(ny * 8)
             gx?.(nx * 34)
             gy?.(ny * 22)
+            tx = e.clientX
+            ty = e.clientY + window.scrollY
           }
           window.addEventListener('mousemove', onMove, { passive: true })
-          return () => window.removeEventListener('mousemove', onMove)
+          return () => {
+            cancelAnimationFrame(raf)
+            window.removeEventListener('mousemove', onMove)
+          }
         }
       }
     },
@@ -157,9 +180,19 @@ export default function HeroSection() {
             fetchPriority="high"
             decoding="async"
           />
+          {/* "The Lamp" — a bright copy of the sculpture revealed only
+              where the reader's light falls (see .hero__img--lit). */}
+          <img
+            className="hero__img hero__img--lit"
+            src="img/athena/hero.jpg"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+          />
         </div>
         <div className="hero__glow" />
         <div className="hero__vignette" />
+        <span className="hero__lamp" aria-hidden="true" />
       </div>
 
       <p className="hero__side-phrase" aria-hidden="true">

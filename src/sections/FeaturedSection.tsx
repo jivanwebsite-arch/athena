@@ -9,7 +9,7 @@ export default function FeaturedSection() {
   const article = featuredArticle()
 
   return (
-    <section className="section featured" aria-labelledby="featured-title">
+    <section className="section featured" id="featured" aria-labelledby="featured-title">
       <span className="featured__numeral" aria-hidden="true">
         № I
       </span>

@@ -5,7 +5,7 @@ import { site } from '../content/site'
  */
 export default function IntroSection() {
   return (
-    <section className="section intro" aria-labelledby="intro-title">
+    <section className="section intro" id="intro" aria-labelledby="intro-title">
       <div className="ornament-meander" style={{ maxWidth: '82rem', margin: '0 auto 3rem' }} />
       <div className="intro__grid">
         <h2 className="intro__title" id="intro-title" data-reveal-words>

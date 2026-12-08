@@ -36,20 +36,77 @@ export function revealGroup(
   })
 }
 
-/** Clip-path reveal for images (from bottom). */
+/**
+ * Clip-path reveal for images with a warm light sweep passing over the
+ * frame as it opens — the "lamp" motif extended to every image.
+ */
 export function revealImage(el: HTMLElement) {
   if (prefersReducedMotion()) return null
-  return gsap.fromTo(
+
+  /* one-shot sweep element, removed when the reveal completes */
+  const sweep = document.createElement('span')
+  sweep.className = 'img-sweep'
+  sweep.setAttribute('aria-hidden', 'true')
+  el.appendChild(sweep)
+
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+    onComplete: () => sweep.remove(),
+  })
+
+  tl.fromTo(
     el,
     { clipPath: 'inset(100% 0 0 0)', scale: 1.12 },
-    {
-      clipPath: 'inset(0% 0 0 0)',
-      scale: 1,
-      duration: 1.4,
-      ease: 'power4.out',
-      scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-    },
+    { clipPath: 'inset(0% 0 0 0)', scale: 1, duration: 1.4, ease: 'power4.out' },
+    0,
+  ).fromTo(
+    sweep,
+    { xPercent: -130 },
+    { xPercent: 130, duration: 1.5, ease: 'power2.inOut' },
+    0.15,
   )
+
+  return tl
+}
+
+/**
+ * "The Inscription" — a passing light chisels the letters out of
+ * darkness (cumulative left-to-right mask sweep). Distinct treatment
+ * from the word-rise house style; used on the largest titles.
+ */
+export function carveText(el: HTMLElement) {
+  if (prefersReducedMotion()) return null
+  const w = el.offsetWidth
+  if (!w) return null
+
+  const grad = 'linear-gradient(90deg, #000 0 46%, rgba(0,0,0,0) 54%)'
+  const size = `${Math.round(w * 2.2)}px 100%`
+  const from = `${Math.round(w * 1.12)}px 0`
+  const to = `${Math.round(-w * 0.12)}px 0`
+
+  const maskVars = (pos: string) => ({
+    maskImage: grad,
+    webkitMaskImage: grad,
+    maskSize: size,
+    webkitMaskSize: size,
+    maskRepeat: 'no-repeat',
+    webkitMaskRepeat: 'no-repeat',
+    maskPosition: pos,
+    webkitMaskPosition: pos,
+  })
+
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+  })
+  tl.fromTo(el, maskVars(from), {
+    ...maskVars(to),
+    duration: 1.5,
+    ease: 'power3.inOut',
+  }).set(el, {
+    clearProps:
+      'maskImage,webkitMaskImage,maskSize,webkitMaskSize,maskRepeat,webkitMaskRepeat,maskPosition,webkitMaskPosition',
+  })
+  return tl
 }
 
 /** Gentle scroll parallax on an element (moves within its frame). */

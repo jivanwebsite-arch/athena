@@ -151,6 +151,15 @@ if (!/STOR/i.test(root2.querySelector('h1')?.textContent ?? '')) {
 
 const streamBlocks = root2.querySelectorAll('.stream').length
 if (streamBlocks !== 2) errors.push(`#/stories expected 2 stream blocks, got ${streamBlocks}`)
+const streamTitles = [...root2.querySelectorAll('.stream__title')].map((el) => el.textContent)
+if (streamTitles.join('|') !== 'Ancient Wisdom|Modern Perspectives') {
+  errors.push('stream headers wrong: ' + streamTitles.join('|'))
+}
+const ancientChips = root2.querySelectorAll('.story__stream--ancient').length
+const modernChips = root2.querySelectorAll('.story__stream--modern').length
+if (ancientChips !== 3 || modernChips !== 4) {
+  errors.push(`stream chips expected 3/4, got ${ancientChips}/${modernChips}`)
+}
 
 root2 = await go('#/category/culture')
 n = root2.querySelectorAll('.story').length

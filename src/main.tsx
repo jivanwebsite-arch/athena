@@ -1,12 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
-import '@fontsource-variable/inter-tight'
-import '@fontsource-variable/inter'
+import '@fontsource-variable/cinzel'
+import '@fontsource-variable/cormorant-garamond'
+import '@fontsource-variable/space-grotesk'
 
-import './styles/global.css'
-import './styles/chrome.css'
-import './styles/askane.css'
+import './styles/athena.css'
+import './styles/home.css'
+import './styles/article.css'
+import './styles/pages.css'
 
 import App from './App'
 

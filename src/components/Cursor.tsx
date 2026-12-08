@@ -1,0 +1,97 @@
+import { useEffect, useRef } from 'react'
+import { gsap, isCoarsePointer } from '../lib/gsap'
+
+/**
+ * Custom cursor — gold dot + ring, desktop pointers only.
+ * Labels come from the hovered element's data-cursor attribute
+ * (e.g. data-cursor="READ"). Magnetic pull on [data-magnetic] via
+ * delegation so it keeps working across route changes.
+ */
+export default function Cursor() {
+  const dotRef = useRef<HTMLDivElement>(null)
+  const ringRef = useRef<HTMLDivElement>(null)
+  const labelRef = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    if (isCoarsePointer()) return
+    const dot = dotRef.current
+    const ring = ringRef.current
+    if (!dot || !ring) return
+
+    document.documentElement.classList.add('has-cursor')
+
+    const dotX = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3' })
+    const dotY = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3' })
+    const ringX = gsap.quickTo(ring, 'x', { duration: 0.4, ease: 'power3' })
+    const ringY = gsap.quickTo(ring, 'y', { duration: 0.4, ease: 'power3' })
+
+    let magnet: HTMLElement | null = null
+
+    const releaseMagnet = () => {
+      if (magnet) gsap.to(magnet, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' })
+      magnet = null
+    }
+
+    const onMove = (e: MouseEvent) => {
+      dotX(e.clientX)
+      dotY(e.clientY)
+      ringX(e.clientX)
+      ringY(e.clientY)
+
+      const target = e.target as HTMLElement | null
+      const labeled = target?.closest<HTMLElement>('[data-cursor]')
+      const interactive = target?.closest<HTMLElement>('a, button, [role="button"]')
+      const pull = target?.closest<HTMLElement>('[data-magnetic]')
+
+      if (labeled) {
+        ring.classList.add('is-label')
+        ring.classList.remove('is-link')
+        if (labelRef.current) labelRef.current.textContent = labeled.dataset.cursor ?? ''
+      } else {
+        ring.classList.remove('is-label')
+        if (labelRef.current) labelRef.current.textContent = ''
+        ring.classList.toggle('is-link', Boolean(interactive))
+      }
+
+      if (pull !== magnet) {
+        releaseMagnet()
+        magnet = pull ?? null
+      }
+      if (magnet) {
+        const r = magnet.getBoundingClientRect()
+        const mx = e.clientX - (r.left + r.width / 2)
+        const my = e.clientY - (r.top + r.height / 2)
+        gsap.to(magnet, { x: mx * 0.28, y: my * 0.28, duration: 0.4, ease: 'power3.out' })
+      }
+    }
+
+    const onLeave = () => {
+      gsap.to([dot, ring], { opacity: 0, duration: 0.25 })
+      releaseMagnet()
+    }
+    const onEnter = () => {
+      gsap.to([dot, ring], { opacity: 1, duration: 0.25 })
+    }
+
+    window.addEventListener('mousemove', onMove, { passive: true })
+    document.addEventListener('mouseleave', onLeave)
+    document.addEventListener('mouseenter', onEnter)
+
+    return () => {
+      window.removeEventListener('mousemove', onMove)
+      document.removeEventListener('mouseleave', onLeave)
+      document.removeEventListener('mouseenter', onEnter)
+      releaseMagnet()
+      document.documentElement.classList.remove('has-cursor')
+    }
+  }, [])
+
+  return (
+    <>
+      <div className="cursor" ref={dotRef} aria-hidden="true" />
+      <div className="cursor-ring" ref={ringRef} aria-hidden="true">
+        <span className="cursor-ring__label" ref={labelRef} />
+      </div>
+    </>
+  )
+}

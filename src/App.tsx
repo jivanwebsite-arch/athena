@@ -1,85 +1,168 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap, ScrollTrigger, prefersReducedMotion } from './lib/gsap'
-import { initLenis, startScroll, stopScroll, scrollToTarget, destroyLenis } from './lib/lenis'
-import Preloader from './components/Preloader'
+import { initLenis, getLenis, destroyLenis } from './lib/lenis'
+import { useRoute, Link, type Route } from './lib/router'
+import { refreshAfterLayout } from './lib/motion'
+import { getArticle } from './content/articles'
+import Cursor from './components/Cursor'
 import Nav from './components/Nav'
-import Hero from './components/Hero'
-import TrustBar from './components/TrustBar'
-import Statement from './components/Statement'
-import Projects from './components/Projects'
-import Services from './components/Services'
-import Method from './components/Method'
-import Scores from './components/Scores'
-import Team from './components/Team'
-import Testimonials from './components/Testimonials'
-import Contact from './components/Contact'
-import Referral from './components/Referral'
 import Footer from './components/Footer'
+import Home from './pages/Home'
+import ArticlePage from './pages/Article'
+import Stories from './pages/Stories'
+import Categories from './pages/Categories'
+import About from './pages/About'
+
+function NotFound() {
+  return (
+    <section className="notfound">
+      <div>
+        <h1 className="notfound__title">404</h1>
+        <p className="notfound__text">
+          Even Athena does not know this path. Try the stories instead.
+        </p>
+        <Link to="/" className="btn btn--gold">
+          Return home <span className="btn__arrow">→</span>
+        </Link>
+      </div>
+    </section>
+  )
+}
+
+function renderRoute(route: Route) {
+  const [head, param] = route.parts
+  switch (head) {
+    case undefined:
+      return <Home />
+    case 'article':
+      return param ? <ArticlePage slug={param} /> : <NotFound />
+    case 'stories':
+      return <Stories />
+    case 'category':
+      return param ? <Stories category={param} /> : <Stories />
+    case 'categories':
+      return <Categories />
+    case 'about':
+      return <About />
+    default:
+      return <NotFound />
+  }
+}
 
 export default function App() {
-  const [ready, setReady] = useState(false)
-  const [brief, setBrief] = useState<string[]>([])
-  const reduced = prefersReducedMotion()
+  const route = useRoute()
+  const [display, setDisplay] = useState<Route>(route)
+  const prevPath = useRef<string | null>(null)
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const markRef = useRef<HTMLSpanElement>(null)
 
+  /* Lenis + layout refresh */
   useEffect(() => {
     initLenis()
-    stopScroll()
-    const refresh = () => ScrollTrigger.refresh()
-    document.fonts?.ready.then(refresh).catch(() => {})
-    window.addEventListener('load', refresh)
+    refreshAfterLayout()
+    const onWinLoad = () => ScrollTrigger.refresh()
+    window.addEventListener('load', onWinLoad)
     return () => {
-      window.removeEventListener('load', refresh)
+      window.removeEventListener('load', onWinLoad)
       destroyLenis()
     }
   }, [])
 
-  /* Révélations au scroll (une fois le préchargeur terminé) */
+  /* Document title follows the route */
   useEffect(() => {
-    if (!ready || reduced) return
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
-        gsap.to(el, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.95,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 86%', once: true },
-        })
-      })
-    })
-    return () => ctx.revert()
-  }, [ready, reduced])
-
-  const onPreloaderDone = useCallback(() => {
-    startScroll()
-    setReady(true)
-    if (window.location.hash) {
-      window.setTimeout(() => scrollToTarget(window.location.hash), 120)
+    const [head, param] = display.parts
+    if (head === 'article' && param) {
+      const a = getArticle(param)
+      document.title = a ? `${a.title} — ATHENA` : 'Story — ATHENA'
+    } else if (head) {
+      const label = head.charAt(0).toUpperCase() + head.slice(1).replace('-', ' ')
+      document.title = `${label} — ATHENA`
+    } else {
+      document.title = 'ATHENA — Ancient Wisdom. Modern Perspectives. Timeless Stories.'
     }
-  }, [])
+  }, [display])
 
-  const toggleBrief = useCallback((id: string) => {
-    setBrief((b) => (b.includes(id) ? b.filter((x) => x !== id) : [...b, id]))
-  }, [])
+  /* Cinematic route transition: crimson-gold curtain swaps the page */
+  useEffect(() => {
+    if (prevPath.current === null) {
+      prevPath.current = route.path
+      return
+    }
+    if (prevPath.current === route.path) return
+    prevPath.current = route.path
+
+    const overlay = overlayRef.current
+    const mark = markRef.current
+
+    const swap = () => {
+      setDisplay(route)
+      window.scrollTo(0, 0)
+      getLenis()?.scrollTo(0, { immediate: true })
+      window.setTimeout(() => ScrollTrigger.refresh(), 150)
+    }
+
+    if (!overlay || !mark || prefersReducedMotion()) {
+      swap()
+      return
+    }
+
+    const tl = gsap.timeline()
+    tl.to(overlay, {
+      scaleY: 1,
+      duration: 0.32,
+      ease: 'power3.in',
+      transformOrigin: 'bottom',
+    })
+      .to(mark, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out' }, '-=0.1')
+      .add(swap)
+      .to(mark, { autoAlpha: 0, duration: 0.16, ease: 'power2.in' }, '+=0.18')
+      .to(overlay, {
+        scaleY: 0,
+        duration: 0.38,
+        ease: 'power3.out',
+        transformOrigin: 'top',
+      })
+      .set(overlay, { transformOrigin: 'bottom' })
+
+    return () => {
+      tl.kill()
+      gsap.set(overlay, { scaleY: 0, transformOrigin: 'bottom' })
+      gsap.set(mark, { autoAlpha: 0 })
+    }
+  }, [route])
 
   return (
     <>
-      <Preloader onDone={onPreloaderDone} />
+      <a
+        href="#main"
+        className="btn"
+        style={{ position: 'absolute', left: '-999px', top: 0 }}
+        onClick={(e) => {
+          e.preventDefault()
+          const el = document.getElementById('main')
+          el?.scrollIntoView({ behavior: 'smooth' })
+          el?.focus?.()
+        }}
+      >
+        Skip to content
+      </a>
+
+      <Cursor />
       <Nav />
-      <main id="main">
-        <Hero ready={ready} reducedMotion={reduced} />
-        <TrustBar />
-        <Statement />
-        <Projects />
-        <Services brief={brief} onToggle={toggleBrief} />
-        <Method />
-        <Scores />
-        <Team />
-        <Testimonials />
-        <Contact brief={brief} onToggle={toggleBrief} />
-        <Referral />
+
+      <main id="main" key={display.path}>
+        {renderRoute(display)}
       </main>
+
       <Footer />
+
+      <div className="transition" ref={overlayRef} aria-hidden="true">
+        <span className="transition__mark" ref={markRef}>
+          ATHENA
+        </span>
+        <span className="transition__line" />
+      </div>
+      <div className="grain" aria-hidden="true" />
     </>
   )
 }

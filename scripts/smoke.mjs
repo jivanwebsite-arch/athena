@@ -96,7 +96,7 @@ try {
   errors.push(`import failed: ${e.message}`)
 }
 
-// let effects + timers run — the preloader completes at ~3s
+// let effects + timers run (entrance timelines settle in ~3s)
 await new Promise((r) => setTimeout(r, 4000))
 
 const root = window.document.getElementById('root')
@@ -105,18 +105,64 @@ const counts = {
   h1: root.querySelectorAll('h1').length,
   images: root.querySelectorAll('img').length,
   buttons: root.querySelectorAll('button').length,
-  preloader: root.querySelectorAll('.preloader').length,
   nav: root.querySelectorAll('.nav').length,
-  heroChars: root.querySelectorAll('.hero__title .char').length,
+  footer: root.querySelectorAll('.footer').length,
+  marquee: root.querySelectorAll('.marquee').length,
+  stories: root.querySelectorAll('.story').length,
+  heroTitle: root.querySelectorAll('.hero__title').length,
 }
 
 console.log('render:', JSON.stringify(counts))
-if (counts.preloader !== 0) {
-  errors.push('preloader did not finish/remove within 4s')
+if (counts.h1 < 1) {
+  errors.push('expected at least one h1')
 }
-if (counts.sections !== 10 || counts.h1 !== 1 || counts.heroChars !== 37) {
+if (counts.nav !== 1 || counts.footer !== 1) {
+  errors.push('nav/footer missing')
+}
+if (counts.sections < 6 || counts.marquee < 2 || counts.stories < 6 || counts.heroTitle !== 1) {
   errors.push('unexpected structure counts')
 }
+/* ── route coverage ─────────────────────────────────────────────── */
+const go = async (hash) => {
+  window.location.hash = hash
+  // allow the cinematic transition (~0.9s) + React render + reveals
+  await new Promise((r) => setTimeout(r, 1600))
+  return window.document.getElementById('root')
+}
+
+let root2 = await go('#/stories')
+let n = root2.querySelectorAll('.story').length
+if (n !== 7) errors.push(`#/stories expected 7 story cards, got ${n}`)
+if (!/STOR/i.test(root2.querySelector('h1')?.textContent ?? '')) {
+  errors.push('#/stories h1 wrong: ' + root2.querySelector('h1')?.textContent)
+}
+
+root2 = await go('#/category/culture')
+n = root2.querySelectorAll('.story').length
+if (n !== 1) errors.push(`#/category/culture expected 1 card, got ${n}`)
+if (!root2.querySelector('.chip.is-active')) errors.push('category filter chip not active')
+
+root2 = await go('#/article/marble-has-a-memory')
+if (!/Marble Has a Memory/.test(root2.querySelector('h1')?.textContent ?? '')) {
+  errors.push('article h1 wrong: ' + root2.querySelector('h1')?.textContent)
+}
+if (root2.querySelectorAll('.progress').length !== 1) errors.push('reading progress missing')
+if (root2.querySelectorAll('.pn').length !== 2) errors.push('prev/next nav missing')
+if (root2.querySelectorAll('.post__related-grid .story').length !== 3) {
+  errors.push('related stories missing')
+}
+if (root2.querySelectorAll('.post__body p').length < 5) errors.push('article body too short')
+if (!window.document.title.includes('Marble')) errors.push('document title not updated')
+
+root2 = await go('#/about')
+if (!/ABOUT/i.test(root2.querySelector('h1')?.textContent ?? '')) errors.push('about h1 missing')
+
+root2 = await go('#/definitely-not-a-page')
+if (root2.querySelectorAll('.notfound').length !== 1) errors.push('404 route failed')
+
+root2 = await go('')
+if (root2.querySelectorAll('.hero').length !== 1) errors.push('return to home failed')
+
 console.log(errors.length ? `ERRORS (${errors.length}):` : 'NO RUNTIME ERRORS')
 errors.slice(0, 20).forEach((e) => console.log(' -', e))
 

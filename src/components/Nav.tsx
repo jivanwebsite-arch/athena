@@ -1,43 +1,79 @@
 import { useEffect, useRef, useState } from 'react'
-import { askane, icons } from '../content/askane'
-import { scrollToTarget, stopScroll, startScroll } from '../lib/lenis'
+import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap'
+import { stopScroll, startScroll } from '../lib/lenis'
+import { Link, useRoute } from '../lib/router'
+import { nav, categories, site } from '../content/site'
 
-const links = [
-  { href: '#projets', label: 'Projets' },
-  { href: '#offres', label: 'Offres' },
-  { href: '#contact', label: 'Contact' },
-]
-
+/**
+ * Fixed navigation (adapts on scroll) + fullscreen menu overlay.
+ */
 export default function Nav() {
+  const route = useRoute()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const wasOpen = useRef(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const overlayTl = useRef<gsap.core.Timeline | null>(null)
 
-  const go = (href: string) => (e: React.MouseEvent) => {
-    e.preventDefault()
-    setOpen(false)
-    scrollToTarget(href)
-  }
-
+  /* Adapt on scroll */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48)
+    const onScroll = () => setScrolled(window.scrollY > 40)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  /* Close menu when the route changes */
   useEffect(() => {
-    if (open) {
-      stopScroll()
-      document.body.style.overflow = 'hidden'
-    } else if (wasOpen.current) {
-      // Ne relâche le scroll que si le menu était ouvert (jamais au montage :
-      // le préchargeur détient encore le scroll à ce moment-là).
-      document.body.style.overflow = ''
-      startScroll()
-    }
-    wasOpen.current = open
+    setOpen(false)
+  }, [route.path])
 
+  /* Menu open / close animation */
+  useGSAP(
+    () => {
+      const menu = menuRef.current
+      if (!menu) return
+
+      if (open) {
+        stopScroll()
+        menu.style.visibility = 'visible'
+        const links = menu.querySelectorAll('.menu__link, .menu__aside > *')
+        overlayTl.current?.kill()
+        overlayTl.current = gsap.timeline()
+          .fromTo(
+            menu,
+            { clipPath: 'inset(0 0 100% 0)' },
+            { clipPath: 'inset(0 0 0% 0)', duration: prefersReducedMotion() ? 0 : 0.6, ease: 'power4.inOut' },
+          )
+          .fromTo(
+            links,
+            { y: 44, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: prefersReducedMotion() ? 0 : 0.7, stagger: 0.05, ease: 'power3.out' },
+            prefersReducedMotion() ? 0 : '-=0.2',
+          )
+      } else {
+        if (menu.style.visibility !== 'visible') return
+        overlayTl.current?.kill()
+        overlayTl.current = gsap.timeline({
+          onComplete: () => {
+            menu.style.visibility = 'hidden'
+            startScroll()
+          },
+        }).fromTo(
+          menu,
+          { clipPath: 'inset(0 0 0% 0)' },
+          { clipPath: 'inset(0 0 100% 0)', duration: prefersReducedMotion() ? 0 : 0.5, ease: 'power4.inOut' },
+        )
+      }
+    },
+    { scope: menuRef, dependencies: [open] },
+  )
+
+  /* Never leave scroll locked if we unmount while open */
+  useEffect(() => () => startScroll(), [])
+
+  /* Escape closes */
+  useEffect(() => {
+    if (!open) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false)
     }
@@ -45,60 +81,94 @@ export default function Nav() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  const isActive = (to: string) =>
+    to === '/' ? route.path === '/' : route.path.startsWith(to)
+
   return (
     <>
-      <header className={`nav${open ? ' menu-open' : ''}${scrolled ? ' is-scrolled' : ''}`}>
-        <div className="nav__inner">
-          <a className="nav__logo" href="#home" onClick={go('#home')} aria-label={askane.name}>
-            Askane<sup>®</sup>
-          </a>
+      <header className={`nav${scrolled ? ' is-scrolled' : ''}`}>
+        <Link to="/" className="nav__logo" aria-label="ATHENA — home">
+          ATHENA<sup>®</sup>
+        </Link>
 
-          <nav className="nav__links" aria-label="Navigation principale">
-            {links.map((l) => (
-              <a key={l.href} className="nav__link" href={l.href} onClick={go(l.href)}>
-                {l.label}
-              </a>
+        <div className="nav__right">
+          <nav className="nav__links" aria-label="Primary">
+            {nav.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`nav__link${isActive(item.to) ? ' is-active' : ''}`}
+              >
+                {item.label}
+              </Link>
             ))}
           </nav>
-
-          <button type="button" className="btn btn--dark nav__cta" onClick={go('#contact')}>
-            <span>{askane.hero.cta1}</span>
-            <img className="btn__icon" src={icons.arrowWhite} alt="" aria-hidden="true" />
-          </button>
-
           <button
             type="button"
-            className="nav__burger"
-            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+            className="nav__menu-btn"
             aria-expanded={open}
-            onClick={() => setOpen(!open)}
+            aria-controls="athena-menu"
+            onClick={() => setOpen(true)}
           >
-            <span />
-            <span />
-            <span />
+            MENU
+            <span className="nav__burger" aria-hidden="true">
+              <span />
+              <span />
+            </span>
           </button>
         </div>
       </header>
 
-      <div className={`menu${open ? ' is-open' : ''}`} aria-hidden={!open}>
-        <nav className="menu__links" aria-label="Menu mobile">
-          <a className="menu__link" href="#home" onClick={go('#home')}>
-            <span>00</span>Accueil
-          </a>
-          {links.map((l, i) => (
-            <a key={l.href} className="menu__link" href={l.href} onClick={go(l.href)}>
-              <span>0{i + 1}</span>
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <button type="button" className="btn btn--dark menu__cta" onClick={go('#contact')}>
-          <span>{askane.hero.cta1}</span>
-          <img className="btn__icon" src={icons.arrowWhite} alt="" aria-hidden="true" />
+      <div
+        className="menu"
+        id="athena-menu"
+        ref={menuRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        aria-hidden={!open}
+      >
+        <button type="button" className="menu__close" aria-label="Close menu" onClick={() => setOpen(false)}>
+          ✕
         </button>
-        <div className="menu__foot">
-          <span>{askane.tagline}</span>
-          <span>Paris · FR</span>
+
+        <div className="menu__inner">
+          <nav className="menu__links" aria-label="Menu">
+            {nav.map((item, i) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="menu__link"
+                onClick={() => setOpen(false)}
+              >
+                <span className="menu__num">0{i + 1}</span>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="menu__aside">
+            <div>
+              <p className="u-label u-label--gold menu__aside-title">Topics</p>
+              <div className="menu__cats">
+                {categories.map((c) => (
+                  <Link
+                    key={c.slug}
+                    to={`/category/${c.slug}`}
+                    className="menu__cat"
+                    onClick={() => setOpen(false)}
+                  >
+                    {c.name.charAt(0) + c.name.slice(1).toLowerCase()}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <p className="menu__motto">
+              <strong>{site.motto}</strong>
+              <br />
+              {site.motto2}
+            </p>
+          </div>
         </div>
       </div>
     </>

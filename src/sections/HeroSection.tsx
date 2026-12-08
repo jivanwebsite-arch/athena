@@ -1,0 +1,172 @@
+import { useRef } from 'react'
+import {
+  gsap,
+  useGSAP,
+  SplitText,
+  prefersReducedMotion,
+  isCoarsePointer,
+} from '../lib/gsap'
+import { site } from '../content/site'
+
+/**
+ * SECTION 1 · Cinematic hero — the marble Athena emerges from darkness,
+ * monumental typography assembles around her, layered parallax depth.
+ */
+export default function HeroSection() {
+  const rootRef = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      const reduced = prefersReducedMotion()
+
+      /* ── Entrance: sculpture emerges from the void ── */
+      if (!reduced) {
+        const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
+
+        tl.fromTo(
+          '.hero__img-wrap',
+          { autoAlpha: 0, scale: 1.1 },
+          { autoAlpha: 1, scale: 1, duration: 2.1, ease: 'power2.out' },
+          0,
+        )
+        tl.fromTo(
+          '.hero__glow',
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 2.4, ease: 'power1.inOut' },
+          0.4,
+        )
+
+        const titleEl = rootRef.current?.querySelector('.hero__title')
+        if (titleEl) {
+          const chars = new SplitText(titleEl, {
+            type: 'chars',
+            charsClass: 'char',
+            mask: 'chars',
+          })
+          tl.from(
+            chars.chars,
+            { yPercent: 118, duration: 1.2, stagger: 0.035, ease: 'power4.out' },
+            0.35,
+          )
+        }
+
+        tl.fromTo(
+          '.hero__eyebrow, .hero__line, .hero__statement, .hero__side-phrase',
+          { autoAlpha: 0, y: 34 },
+          { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12 },
+          0.85,
+        )
+        tl.fromTo('.hero__scroll', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 1.6)
+      }
+
+      /* ── Scroll: layered depth (image drifts, type lifts away) ── */
+      if (!reduced) {
+        gsap.to('.hero__img', {
+          yPercent: 10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        })
+        gsap.to('.hero__content', {
+          y: -70,
+          autoAlpha: 0.25,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: 'top top',
+            end: 'bottom 30%',
+            scrub: true,
+          },
+        })
+        gsap.to('.hero__glow', {
+          y: 90,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        })
+      }
+
+      /* ── Mouse parallax: the sculpture breathes with the cursor ── */
+      if (!reduced && !isCoarsePointer()) {
+        const wrap = rootRef.current?.querySelector<HTMLElement>('.hero__img-wrap')
+        const content = rootRef.current?.querySelector<HTMLElement>('.hero__content')
+        const glow = rootRef.current?.querySelector<HTMLElement>('.hero__glow')
+        if (wrap && content) {
+          const wx = gsap.quickTo(wrap, 'x', { duration: 0.9, ease: 'power3' })
+          const wy = gsap.quickTo(wrap, 'y', { duration: 0.9, ease: 'power3' })
+          const cx = gsap.quickTo(content, 'x', { duration: 0.9, ease: 'power3' })
+          const cy = gsap.quickTo(content, 'y', { duration: 0.9, ease: 'power3' })
+          const gx = glow ? gsap.quickTo(glow, 'x', { duration: 1.4, ease: 'power3' }) : null
+          const gy = glow ? gsap.quickTo(glow, 'y', { duration: 1.4, ease: 'power3' }) : null
+
+          const onMove = (e: MouseEvent) => {
+            const nx = e.clientX / window.innerWidth - 0.5
+            const ny = e.clientY / window.innerHeight - 0.5
+            wx(nx * -22)
+            wy(ny * -14)
+            cx(nx * 12)
+            cy(ny * 8)
+            gx?.(nx * 34)
+            gy?.(ny * 22)
+          }
+          window.addEventListener('mousemove', onMove, { passive: true })
+          return () => window.removeEventListener('mousemove', onMove)
+        }
+      }
+    },
+    { scope: rootRef },
+  )
+
+  return (
+    <section className="hero" id="top" ref={rootRef} aria-label="Introduction">
+      <div className="hero__stage" aria-hidden="true">
+        <div className="hero__img-wrap">
+          <img
+            className="hero__img"
+            src="img/athena/hero.jpg"
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
+        <div className="hero__glow" />
+        <div className="hero__vignette" />
+      </div>
+
+      <p className="hero__side-phrase" aria-hidden="true">
+        <strong>Minerva</strong> keeps the night watch —
+        <br />
+        the owl sees where the lamp cannot reach.
+      </p>
+
+      <div className="hero__content">
+        <div className="hero__eyebrow">
+          <span>Independent digital journal · Est. MMXXVI</span>
+        </div>
+        <h1 className="hero__title">
+          ATHENA<span className="hero__dot">.</span>
+        </h1>
+        <div className="hero__lines">
+          <p className="hero__line">
+            <strong>{site.heroLine1}</strong>
+          </p>
+          <p className="hero__line">{site.heroLine2}</p>
+        </div>
+        <p className="hero__statement">{site.heroStatement}</p>
+      </div>
+
+      <div className="hero__scroll" aria-hidden="true">
+        <span>Scroll</span>
+        <div className="hero__scroll-line" />
+      </div>
+    </section>
+  )
+}

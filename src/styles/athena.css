@@ -37,6 +37,21 @@
   --dur: 0.55s;
 }
 
+/* Display type scales down on small screens so single-word page titles
+   (CATEGORIES, STORIES…) never overflow the clipped viewport. */
+@media (max-width: 56.25rem) {
+  :root {
+    --fs-h2: 3rem;
+    --fs-h3: 1.7rem;
+  }
+}
+@media (max-width: 37.5rem) {
+  :root {
+    --fs-h2: 2.4rem;
+    --fs-h3: 1.5rem;
+  }
+}
+
 /* Viewport-proportional root (standing rule) */
 html {
   font-size: max(16px, 1.1111vw);
@@ -523,6 +538,12 @@ h4 {
   font-weight: 500;
 }
 
+@media (max-width: 75rem) {
+  .menu__link {
+    font-size: 3rem;
+  }
+}
+
 @media (max-width: 56.25rem) {
   .menu__inner {
     grid-template-columns: 1fr;
@@ -812,6 +833,11 @@ html.has-cursor .cursor-ring {
     font-size: 4.5rem;
   }
 }
+@media (max-width: 47.5rem) {
+  .footer__wordmark {
+    font-size: 3.4rem;
+  }
+}
 
 /* Light sweep that crosses an image frame during its reveal */
 
@@ -845,7 +871,7 @@ html.has-cursor .cursor-ring {
 
 .rail {
   position: fixed;
-  left: max(0.9rem, 1.3vw);
+  left: max(0.5rem, calc(var(--pad) - 3.2rem));
   top: 50%;
   transform: translateY(-50%);
   z-index: 260;

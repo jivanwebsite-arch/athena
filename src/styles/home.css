@@ -582,9 +582,10 @@
   max-width: var(--max);
   margin: 0 auto 3rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.2rem 2rem;
 }
 
 .latest__title {
@@ -769,9 +770,10 @@
   max-width: var(--max);
   margin: 0 auto 2.5rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1rem 2rem;
 }
 .catlist__title {
   font-size: 3.2rem;

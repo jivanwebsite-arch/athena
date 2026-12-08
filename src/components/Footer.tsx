@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useGSAP } from '../lib/gsap'
-import { revealWords } from '../lib/motion'
+import { revealOnScroll, revealWords } from '../lib/motion'
 import { site, nav, categories } from '../content/site'
 import { Link } from '../lib/router'
 
@@ -11,6 +11,8 @@ export default function Footer() {
     () => {
       const wordmark = footRef.current?.querySelector<HTMLElement>('.footer__wordmark')
       if (wordmark) revealWords(wordmark)
+      const cols = footRef.current?.querySelectorAll('.footer__cols > div')
+      if (cols?.length) revealOnScroll(cols, 'top 93%')
     },
     { scope: footRef },
   )

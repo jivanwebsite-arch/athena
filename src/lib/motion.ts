@@ -151,3 +151,32 @@ export function refreshAfterLayout(): void {
   document.fonts?.ready.then(refresh).catch(() => {})
   window.setTimeout(refresh, 250)
 }
+
+/** Kicker + subtitle fade-up for page heads (the title itself is carved). */
+export function revealPageHead(root: HTMLElement): void {
+  if (prefersReducedMotion()) return
+  const els = root.querySelectorAll<HTMLElement>('.page-head__kicker, .page-head__sub')
+  if (!els.length) return
+  gsap.from(els, {
+    autoAlpha: 0,
+    y: 26,
+    duration: 0.75,
+    ease: 'expo.out',
+    stagger: 0.12,
+    delay: 0.15,
+  })
+}
+
+/** Scroll-triggered fade-in-up for any set of elements (one trigger each). */
+export function revealOnScroll(els: ArrayLike<Element>, start = 'top 88%'): void {
+  if (prefersReducedMotion()) return
+  Array.from(els).forEach((el) => {
+    gsap.from(el as HTMLElement, {
+      autoAlpha: 0,
+      y: 30,
+      duration: 0.75,
+      ease: 'expo.out',
+      scrollTrigger: { trigger: el as HTMLElement, start, once: true },
+    })
+  })
+}

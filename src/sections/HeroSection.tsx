@@ -50,6 +50,14 @@ export default function HeroSection() {
           )
         }
 
+        /* a light passes across the wordmark once, on arrival */
+        tl.fromTo(
+          '.hero__sheen',
+          { xPercent: -160 },
+          { xPercent: 320, duration: 1.3, ease: 'power2.inOut' },
+          1.5,
+        )
+
         tl.fromTo(
           '.hero__eyebrow',
           { clipPath: 'inset(0 100% 0 0)' },
@@ -173,22 +181,24 @@ export default function HeroSection() {
     <section className="hero" id="top" ref={rootRef} aria-label="Introduction">
       <div className="hero__stage" aria-hidden="true">
         <div className="hero__img-wrap">
-          <img
-            className="hero__img"
-            src="img/athena/hero.jpg"
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-          />
-          {/* "The Lamp" — a bright copy of the sculpture revealed only
-              where the reader's light falls (see .hero__img--lit). */}
-          <img
-            className="hero__img hero__img--lit"
-            src="img/athena/hero.jpg"
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-          />
+          <div className="hero__img-breath">
+            <img
+              className="hero__img"
+              src="img/athena/hero.jpg"
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+            />
+            {/* "The Lamp" — a bright copy of the sculpture revealed only
+                where the reader's light falls (see .hero__img--lit). */}
+            <img
+              className="hero__img hero__img--lit"
+              src="img/athena/hero.jpg"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+            />
+          </div>
         </div>
         <div className="hero__glow" />
         <div className="hero__vignette" />
@@ -205,9 +215,14 @@ export default function HeroSection() {
         <div className="hero__eyebrow">
           <span>Issue Nº I · Independent digital journal · Est. MMXXVI</span>
         </div>
-        <h1 className="hero__title">
-          ATHENA<span className="hero__dot">.</span>
-        </h1>
+        <div className="hero__title-wrap">
+          <h1 className="hero__title">
+            ATHENA<span className="hero__dot">.</span>
+          </h1>
+          <span className="hero__sheen-clip" aria-hidden="true">
+            <span className="hero__sheen" />
+          </span>
+        </div>
         <div className="hero__lines">
           <p className="hero__line">
             <strong>{site.heroLine1}</strong>

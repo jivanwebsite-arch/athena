@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useGSAP } from '../lib/gsap'
-import { carveText } from '../lib/motion'
+import { carveText, revealPageHead } from '../lib/motion'
 import { categories } from '../content/site'
 import { categoryCount } from '../content/articles'
 import { Link } from '../lib/router'
@@ -13,8 +13,11 @@ export default function Categories() {
 
   useGSAP(
     () => {
-      const title = rootRef.current?.querySelector<HTMLElement>('.page-head__title')
+      const root = rootRef.current
+      if (!root) return
+      const title = root.querySelector<HTMLElement>('.page-head__title')
       if (title) carveText(title)
+      revealPageHead(root)
     },
     { scope: rootRef },
   )

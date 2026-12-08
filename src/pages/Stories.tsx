@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useGSAP } from '../lib/gsap'
-import { carveText } from '../lib/motion'
+import { carveText, revealOnScroll, revealPageHead } from '../lib/motion'
 import { articles } from '../content/articles'
 import { categories, categoryName } from '../content/site'
 import { Link } from '../lib/router'
@@ -23,8 +23,12 @@ export default function Stories({ category }: Props) {
 
   useGSAP(
     () => {
-      const title = rootRef.current?.querySelector<HTMLElement>('.page-head__title')
+      const root = rootRef.current
+      if (!root) return
+      const title = root.querySelector<HTMLElement>('.page-head__title')
       if (title) carveText(title)
+      revealPageHead(root)
+      revealOnScroll(root.querySelectorAll('.stream__head'), 'top 92%')
     },
     { scope: rootRef },
   )

@@ -110,6 +110,8 @@ const counts = {
   marquee: root.querySelectorAll('.marquee').length,
   stories: root.querySelectorAll('.story').length,
   heroTitle: root.querySelectorAll('.hero__title').length,
+  horizonPanels: root.querySelectorAll('.horizon__panel').length,
+  scrubFill: root.querySelectorAll('[data-scrub-fill]').length,
 }
 
 console.log('render:', JSON.stringify(counts))
@@ -119,8 +121,11 @@ if (counts.h1 < 1) {
 if (counts.nav !== 1 || counts.footer !== 1) {
   errors.push('nav/footer missing')
 }
-if (counts.sections < 6 || counts.marquee < 2 || counts.stories < 6 || counts.heroTitle !== 1) {
+if (counts.sections < 7 || counts.marquee < 2 || counts.stories < 6 || counts.heroTitle !== 1) {
   errors.push('unexpected structure counts')
+}
+if (counts.horizonPanels !== 4 || counts.scrubFill !== 1) {
+  errors.push('horizontal interlude / manifesto fill missing')
 }
 /* ── route coverage ─────────────────────────────────────────────── */
 const go = async (hash) => {

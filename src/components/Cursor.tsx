@@ -11,11 +11,14 @@ export default function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
   const labelRef = useRef<HTMLSpanElement>(null)
+  const previewRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (isCoarsePointer()) return
     const dot = dotRef.current
     const ring = ringRef.current
+    const preview = previewRef.current
+    const previewImg = preview?.querySelector('img') ?? null
     if (!dot || !ring) return
 
     document.documentElement.classList.add('has-cursor')
@@ -26,6 +29,9 @@ export default function Cursor() {
     const ringY = gsap.quickTo(ring, 'y', { duration: 0.4, ease: 'power3' })
 
     let magnet: HTMLElement | null = null
+    let previewSrc = ''
+    const pvX = preview ? gsap.quickTo(preview, 'x', { duration: 0.5, ease: 'power3' }) : null
+    const pvY = preview ? gsap.quickTo(preview, 'y', { duration: 0.5, ease: 'power3' }) : null
 
     const releaseMagnet = () => {
       if (magnet) gsap.to(magnet, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' })
@@ -42,6 +48,25 @@ export default function Cursor() {
       const labeled = target?.closest<HTMLElement>('[data-cursor]')
       const interactive = target?.closest<HTMLElement>('a, button, [role="button"]')
       const pull = target?.closest<HTMLElement>('[data-magnetic]')
+      const withPreview = target?.closest<HTMLElement>('[data-preview]')
+
+      /* floating image preview on category rows */
+      if (preview && previewImg && pvX && pvY) {
+        if (withPreview) {
+          const src = withPreview.dataset.preview
+          if (src && src !== previewSrc) {
+            previewSrc = src
+            previewImg.src = src
+          }
+          preview.classList.add('is-on')
+          const w = 296
+          const h = 222
+          pvX(Math.min(e.clientX + 30, window.innerWidth - w - 14))
+          pvY(Math.min(Math.max(e.clientY - h / 2, 14), window.innerHeight - h - 14))
+        } else {
+          preview.classList.remove('is-on')
+        }
+      }
 
       if (labeled) {
         ring.classList.add('is-label')
@@ -82,6 +107,7 @@ export default function Cursor() {
       document.removeEventListener('mouseleave', onLeave)
       document.removeEventListener('mouseenter', onEnter)
       releaseMagnet()
+      preview?.classList.remove('is-on')
       document.documentElement.classList.remove('has-cursor')
     }
   }, [])
@@ -91,6 +117,9 @@ export default function Cursor() {
       <div className="cursor" ref={dotRef} aria-hidden="true" />
       <div className="cursor-ring" ref={ringRef} aria-hidden="true">
         <span className="cursor-ring__label" ref={labelRef} />
+      </div>
+      <div className="cursor-preview" ref={previewRef} aria-hidden="true">
+        <img alt="" />
       </div>
     </>
   )

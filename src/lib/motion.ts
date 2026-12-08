@@ -66,6 +66,28 @@ export function parallax(el: HTMLElement, distance = 60): void {
   )
 }
 
+/**
+ * Scroll-scrubbed word fill — words sit dimmed and illuminate one by one
+ * as the reader scrolls them through the viewport. The signature
+ * editorial move: typography driven by scroll progress, not time.
+ */
+export function scrubFillWords(el: HTMLElement) {
+  if (prefersReducedMotion()) return null
+  const split = new SplitText(el, { type: 'words', wordsClass: 'fill-word', mask: 'words' })
+  gsap.set(split.words, { opacity: 0.15 })
+  return gsap.to(split.words, {
+    opacity: 1,
+    ease: 'none',
+    stagger: 0.055,
+    scrollTrigger: {
+      trigger: el,
+      start: 'top 66%',
+      end: 'bottom 46%',
+      scrub: 0.55,
+    },
+  })
+}
+
 /** Refresh ScrollTrigger after fonts/layout settle. */
 export function refreshAfterLayout(): void {
   const refresh = () => ScrollTrigger.refresh()

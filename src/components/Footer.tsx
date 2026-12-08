@@ -1,9 +1,22 @@
+import { useRef } from 'react'
+import { useGSAP } from '../lib/gsap'
+import { revealWords } from '../lib/motion'
 import { site, nav, categories } from '../content/site'
 import { Link } from '../lib/router'
 
 export default function Footer() {
+  const footRef = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      const wordmark = footRef.current?.querySelector<HTMLElement>('.footer__wordmark')
+      if (wordmark) revealWords(wordmark)
+    },
+    { scope: footRef },
+  )
+
   return (
-    <footer className="footer">
+    <footer className="footer" ref={footRef}>
       <div className="footer__top">
         <p className="footer__motto">
           Ancient wisdom, <span>modern perspectives</span>, timeless stories — an

@@ -1,12 +1,13 @@
 import { useRef } from 'react'
-import { gsap, useGSAP } from '../lib/gsap'
-import { revealWords, revealImage, parallax } from '../lib/motion'
+import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap'
+import { revealWords, revealImage, parallax, scrubFillWords, refreshAfterLayout } from '../lib/motion'
 import HeroSection from '../sections/HeroSection'
 import IntroSection from '../sections/IntroSection'
 import FeaturedSection from '../sections/FeaturedSection'
 import LatestSection from '../sections/LatestSection'
 import CategoriesSection from '../sections/CategoriesSection'
 import PhilosophySection from '../sections/PhilosophySection'
+import TenetsSection from '../sections/TenetsSection'
 import Marquee from '../components/Marquee'
 import { marquee } from '../content/site'
 
@@ -26,6 +27,29 @@ export default function Home() {
       scope.querySelectorAll<HTMLElement>('[data-reveal-words]').forEach((el) => {
         revealWords(el)
       })
+
+      /* scroll-scrubbed manifesto fill — typography driven by progress */
+      scope.querySelectorAll<HTMLElement>('[data-scrub-fill]').forEach((el) => {
+        scrubFillWords(el)
+      })
+
+      /* featured numeral drifts against the scroll */
+      if (!prefersReducedMotion()) {
+        gsap.to('.featured__numeral', {
+          y: -80,
+          rotation: -5,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.featured',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        })
+      }
+
+      /* keep pin distances honest once fonts/images settle */
+      refreshAfterLayout()
 
       /* clip-path image reveals */
       scope.querySelectorAll<HTMLElement>('[data-reveal-image]').forEach((el) => {
@@ -72,6 +96,7 @@ export default function Home() {
       <LatestSection />
       <CategoriesSection />
       <PhilosophySection />
+      <TenetsSection />
     </div>
   )
 }

@@ -5,7 +5,7 @@ import { Link } from '../lib/router'
  */
 export default function PhilosophySection() {
   return (
-    <section className="section philosophy" aria-labelledby="phil-title">
+    <section className="section philosophy" id="philosophy" aria-labelledby="phil-title">
       <div className="philosophy__glow" aria-hidden="true" />
       <div className="philosophy__grid">
         <div className="philosophy__media" data-reveal-image>
@@ -20,7 +20,7 @@ export default function PhilosophySection() {
 
         <div className="philosophy__body">
           <span className="u-label u-label--crimson reveal">The philosophy</span>
-          <h2 className="philosophy__title" id="phil-title" data-reveal-words>
+          <h2 className="philosophy__title" id="phil-title" data-carve>
             THE PURSUIT OF WISDOM <em>never ends.</em>
           </h2>
           <p className="philosophy__text reveal">

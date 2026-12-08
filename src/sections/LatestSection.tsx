@@ -12,7 +12,7 @@ export default function LatestSection() {
   const variants = ['tall', 'default', 'default', 'default', 'default', 'wide'] as const
 
   return (
-    <section className="section latest" aria-labelledby="latest-title">
+    <section className="section latest" id="latest" aria-labelledby="latest-title">
       <div className="latest__head">
         <h2 className="latest__title" id="latest-title" data-reveal-words>
           LATEST <em>stories</em>

@@ -40,6 +40,59 @@
   filter: contrast(1.05) brightness(0.92);
 }
 
+/* "The Lamp" — bright copy of the sculpture, revealed through a soft
+   circular mask that follows the reader's light across the stage. */
+.hero__img--lit {
+  position: absolute;
+  inset: 0;
+  height: 118%;
+  filter: brightness(1.32) contrast(1.07) saturate(1.04);
+  -webkit-mask-image: radial-gradient(
+    circle 15.5rem at var(--lx, 66%) var(--ly, 36%),
+    #000 0%,
+    rgba(0, 0, 0, 0.62) 42%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    circle 15.5rem at var(--lx, 66%) var(--ly, 36%),
+    #000 0%,
+    rgba(0, 0, 0, 0.62) 42%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.hero__lamp {
+  position: absolute;
+  left: var(--lx, 66%);
+  top: var(--ly, 36%);
+  width: 30rem;
+  height: 30rem;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(214, 183, 90, 0.14) 0%,
+    rgba(214, 183, 90, 0.05) 42%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hero__img--lit,
+  .hero__lamp {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__lamp {
+    opacity: 1;
+  }
+}
+
 /* Fade the sculpture into the void on every edge */
 .hero__img-wrap::after {
   content: '';
@@ -211,7 +264,7 @@
   }
   .hero__img-wrap {
     width: 100%;
-    opacity: 0.62;
+    opacity: 0.7;
   }
   .hero__img-wrap::after {
     background:
@@ -310,7 +363,7 @@
 /* ── 3 · Editorial introduction ────────────────────────────────────── */
 
 .intro {
-  background: var(--black);
+  /* ambience is driven by the fixed backdrop */
 }
 
 .intro__grid {
@@ -388,7 +441,7 @@
 /* ── 4 · Featured story ────────────────────────────────────────────── */
 
 .featured {
-  background: var(--charcoal);
+  background: transparent;
   border-top: 0.0625rem solid var(--line);
   position: relative;
   overflow: hidden;
@@ -522,7 +575,7 @@
 /* ── 5 · Latest stories grid ───────────────────────────────────────── */
 
 .latest {
-  background: var(--black);
+  background: transparent;
 }
 
 .latest__head {
@@ -637,7 +690,7 @@
     filter 1s var(--ease);
 }
 .story:hover .story__media img {
-  transform: scale(1.06);
+  transform: scale(1.06) translateY(-1.4%);
   filter: brightness(1) saturate(1);
 }
 
@@ -708,7 +761,7 @@
 /* ── 6 · Categories ────────────────────────────────────────────────── */
 
 .catlist {
-  background: var(--charcoal);
+  background: transparent;
   border-top: 0.0625rem solid var(--line);
 }
 
@@ -842,7 +895,7 @@
 /* ── 7 · Philosophy ────────────────────────────────────────────────── */
 
 .philosophy {
-  background: var(--black);
+  background: transparent;
   position: relative;
   overflow: hidden;
 }
@@ -945,7 +998,7 @@
 /* ── Pinned horizontal tenets interlude ────────────────────────────── */
 
 .horizon {
-  background: var(--black);
+  background: transparent;
   border-top: 0.0625rem solid var(--line);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -1070,6 +1123,16 @@
   animation: glyph-turn 26s linear infinite;
 }
 
+@keyframes hint-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(0.4rem);
+  }
+}
+
 @keyframes glyph-turn {
   to {
     transform: rotate(360deg);
@@ -1077,7 +1140,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .horizon__glyph {
+  .horizon__glyph,
+  .horizon__hint {
     animation: none;
   }
 }
@@ -1097,7 +1161,24 @@
   }
 }
 
+.horizon__hint {
+  display: none;
+}
+
 @media (max-width: 63.9375rem) {
+  .horizon__hint {
+    display: block;
+    position: absolute;
+    bottom: 1.4rem;
+    right: var(--pad);
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    animation: hint-nudge 1.8s var(--ease) infinite;
+  }
+
   .horizon__panel {
     grid-template-columns: 1fr;
     gap: 2rem;

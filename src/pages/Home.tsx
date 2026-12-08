@@ -1,6 +1,6 @@
 import { useRef } from 'react'
-import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap'
-import { revealWords, revealImage, parallax, scrubFillWords, refreshAfterLayout } from '../lib/motion'
+import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '../lib/gsap'
+import { revealWords, revealImage, parallax, scrubFillWords, carveText, refreshAfterLayout } from '../lib/motion'
 import HeroSection from '../sections/HeroSection'
 import IntroSection from '../sections/IntroSection'
 import FeaturedSection from '../sections/FeaturedSection'
@@ -9,6 +9,7 @@ import CategoriesSection from '../sections/CategoriesSection'
 import PhilosophySection from '../sections/PhilosophySection'
 import TenetsSection from '../sections/TenetsSection'
 import Marquee from '../components/Marquee'
+import ChapterRail from '../components/ChapterRail'
 import { marquee } from '../content/site'
 
 /**
@@ -26,6 +27,11 @@ export default function Home() {
       /* word-by-word heading reveals */
       scope.querySelectorAll<HTMLElement>('[data-reveal-words]').forEach((el) => {
         revealWords(el)
+      })
+
+      /* "The Inscription" — light chisels key titles out of darkness */
+      scope.querySelectorAll<HTMLElement>('[data-carve]').forEach((el) => {
+        carveText(el)
       })
 
       /* scroll-scrubbed manifesto fill — typography driven by progress */
@@ -46,6 +52,30 @@ export default function Home() {
             scrub: true,
           },
         })
+      }
+
+      /* Environmental continuity: the fixed backdrop shifts with the
+         chapter you are reading — black ↔ charcoal, no hard edges. */
+      if (!prefersReducedMotion()) {
+        const backdrop = document.querySelector<HTMLElement>('.backdrop')
+        if (backdrop) {
+          const shifts: Array<[string, string, string]> = [
+            ['.featured', '#151515', '#090909'],
+            ['.latest', '#090909', '#151515'],
+            ['.catlist', '#151515', '#090909'],
+            ['.philosophy', '#090909', '#151515'],
+          ]
+          shifts.forEach(([sel, enter, back]) => {
+            ScrollTrigger.create({
+              trigger: sel,
+              start: 'top 60%',
+              onEnter: () =>
+                gsap.to(backdrop, { backgroundColor: enter, duration: 0.9, ease: 'power2.out', overwrite: 'auto' }),
+              onEnterBack: () =>
+                gsap.to(backdrop, { backgroundColor: back, duration: 0.9, ease: 'power2.out', overwrite: 'auto' }),
+            })
+          })
+        }
       }
 
       /* keep pin distances honest once fonts/images settle */
@@ -77,6 +107,7 @@ export default function Home() {
 
   return (
     <div ref={rootRef}>
+      <ChapterRail />
       <HeroSection />
 
       <Marquee

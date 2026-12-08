@@ -813,6 +813,141 @@ html.has-cursor .cursor-ring {
   }
 }
 
+/* Light sweep that crosses an image frame during its reveal */
+
+.img-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgba(214, 183, 90, 0) 44%,
+    rgba(214, 183, 90, 0.38) 50%,
+    rgba(240, 234, 224, 0.22) 53%,
+    transparent 66%
+  );
+  mix-blend-mode: screen;
+}
+
+/* ── Ambient backdrop (environment shifts between sections) ─────────── */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--black);
+  pointer-events: none;
+}
+
+/* ── Chronicle rail (homepage chapters) ────────────────────────────── */
+
+.rail {
+  position: fixed;
+  left: max(0.9rem, 1.3vw);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 260;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding-left: 1.15rem;
+}
+
+.rail__label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 0.2rem;
+}
+
+.rail__track {
+  position: absolute;
+  left: 0.3rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 0.0625rem;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.rail__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--gold), var(--crimson));
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.rail__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.rail__item {
+  position: relative;
+  display: block;
+  padding: 0.22rem 0.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--grey);
+  transition: color 0.35s var(--ease);
+}
+
+.rail__item:hover,
+.rail__item:focus-visible {
+  color: var(--ivory);
+}
+
+.rail__item.is-active {
+  color: var(--gold);
+}
+
+.rail__item.is-active .rail__num {
+  text-shadow: 0 0 0.9rem rgba(214, 183, 90, 0.55);
+}
+
+.rail__name {
+  position: absolute;
+  left: calc(100% + 0.8rem);
+  top: 50%;
+  transform: translate(0.4rem, -50%);
+  white-space: nowrap;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  background: rgba(9, 9, 9, 0.92);
+  border: 0.0625rem solid var(--line);
+  padding: 0.4rem 0.75rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.rail__item:hover .rail__name,
+.rail__item:focus-visible .rail__name {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (max-width: 75rem) {
+  .rail {
+    display: none;
+  }
+}
+
 /* ── Grain overlay (cinematic texture) ─────────────────────────────── */
 
 .grain {

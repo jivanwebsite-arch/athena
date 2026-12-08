@@ -161,6 +161,7 @@ export default function App() {
         Skip to content
       </a>
 
+      <div className="backdrop" aria-hidden="true" />
       <Cursor />
       <Nav />
 

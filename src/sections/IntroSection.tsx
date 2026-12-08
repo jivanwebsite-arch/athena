@@ -14,7 +14,7 @@ export default function IntroSection() {
         </h2>
 
         <div className="intro__aside reveal">
-          <p className="intro__statement">
+          <p className="intro__statement" data-scrub-fill>
             ATHENA is an independent home for <em>thought that refuses to hurry</em> —
             stories, reflections, arguments and small revelations, published for
             readers who still believe a sentence can change the temperature of a room.

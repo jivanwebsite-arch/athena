@@ -93,6 +93,7 @@ export default function App() {
 
     const overlay = overlayRef.current
     const mark = markRef.current
+    const line = overlay?.querySelector<HTMLElement>('.transition__line') ?? null
 
     const swap = () => {
       setDisplay(route)
@@ -107,6 +108,14 @@ export default function App() {
     }
 
     const tl = gsap.timeline()
+    if (line) {
+      tl.fromTo(
+        line,
+        { scaleX: 0, transformOrigin: 'left center' },
+        { scaleX: 1, duration: 0.32, ease: 'power3.in' },
+        0,
+      )
+    }
     tl.to(overlay, {
       scaleY: 1,
       duration: 0.32,
@@ -123,11 +132,16 @@ export default function App() {
         transformOrigin: 'top',
       })
       .set(overlay, { transformOrigin: 'bottom' })
+    if (line) {
+      tl.set(line, { transformOrigin: 'right center' }, '<')
+      tl.to(line, { scaleX: 0, duration: 0.38, ease: 'power3.out' }, '<')
+    }
 
     return () => {
       tl.kill()
       gsap.set(overlay, { scaleY: 0, transformOrigin: 'bottom' })
       gsap.set(mark, { autoAlpha: 0 })
+      if (line) gsap.set(line, { scaleX: 0 })
     }
   }, [route])
 

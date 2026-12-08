@@ -51,10 +51,16 @@ export default function HeroSection() {
         }
 
         tl.fromTo(
-          '.hero__eyebrow, .hero__line, .hero__statement, .hero__side-phrase',
+          '.hero__eyebrow',
+          { clipPath: 'inset(0 100% 0 0)' },
+          { clipPath: 'inset(0 0% 0 0)', duration: 1.05, ease: 'power3.inOut' },
+          0.7,
+        )
+        tl.fromTo(
+          '.hero__line, .hero__statement, .hero__side-phrase',
           { autoAlpha: 0, y: 34 },
           { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12 },
-          0.85,
+          0.95,
         )
         tl.fromTo('.hero__scroll', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 1.6)
       }
@@ -63,6 +69,17 @@ export default function HeroSection() {
       if (!reduced) {
         gsap.to('.hero__img', {
           yPercent: 10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        })
+        gsap.to('.hero__title', {
+          scale: 1.07,
+          transformOrigin: '0% 100%',
           ease: 'none',
           scrollTrigger: {
             trigger: rootRef.current,
@@ -102,6 +119,8 @@ export default function HeroSection() {
         if (wrap && content) {
           const wx = gsap.quickTo(wrap, 'x', { duration: 0.9, ease: 'power3' })
           const wy = gsap.quickTo(wrap, 'y', { duration: 0.9, ease: 'power3' })
+          const wry = gsap.quickTo(wrap, 'rotationY', { duration: 1.1, ease: 'power3' })
+          const wrx = gsap.quickTo(wrap, 'rotationX', { duration: 1.1, ease: 'power3' })
           const cx = gsap.quickTo(content, 'x', { duration: 0.9, ease: 'power3' })
           const cy = gsap.quickTo(content, 'y', { duration: 0.9, ease: 'power3' })
           const gx = glow ? gsap.quickTo(glow, 'x', { duration: 1.4, ease: 'power3' }) : null
@@ -112,6 +131,8 @@ export default function HeroSection() {
             const ny = e.clientY / window.innerHeight - 0.5
             wx(nx * -22)
             wy(ny * -14)
+            wry(nx * 7)
+            wrx(ny * -5)
             cx(nx * 12)
             cy(ny * 8)
             gx?.(nx * 34)

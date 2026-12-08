@@ -24,6 +24,7 @@ export default function CategoriesSection() {
               to={`/category/${cat.slug}`}
               className="catrow reveal"
               data-cursor="EXPLORE"
+              data-preview={cat.image}
             >
               <span className="catrow__num">{String(i + 1).padStart(2, '0')}</span>
               <span className="catrow__name">{cat.name}</span>

@@ -46,9 +46,16 @@ export default function Nav() {
           )
           .fromTo(
             links,
-            { y: 44, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: prefersReducedMotion() ? 0 : 0.7, stagger: 0.05, ease: 'power3.out' },
-            prefersReducedMotion() ? 0 : '-=0.2',
+            { y: 44, autoAlpha: 0, clipPath: 'inset(0 0 100% 0)' },
+            {
+              y: 0,
+              autoAlpha: 1,
+              clipPath: 'inset(0 0 0% 0)',
+              duration: prefersReducedMotion() ? 0 : 0.8,
+              stagger: 0.055,
+              ease: 'power4.out',
+            },
+            prefersReducedMotion() ? 0 : '-=0.25',
           )
       } else {
         if (menu.style.visibility !== 'visible') return

@@ -7,6 +7,8 @@ export interface Category {
   slug: string
   name: string
   description: string
+  /** Hover-preview image (cursor follower on the category rows). */
+  image: string
 }
 
 export const site = {
@@ -21,6 +23,31 @@ export const site = {
   copyright: '© 2026 ATHENA. An independent journal.',
 }
 
+/** Pinned horizontal interlude — classical tenets. */
+export const tenets = [
+  {
+    latin: 'MEMENTO VIVERE',
+    en: 'Remember to live.',
+    note: 'Written against the scroll of the feed — for readers who underline, argue in the margins, and come back.',
+    image: 'img/athena/cover-stories.jpg',
+    alt: 'Carved marble drapery in raking light',
+  },
+  {
+    latin: 'SAPERE AUDE',
+    en: 'Dare to know.',
+    note: 'Curiosity is a discipline. We publish the question before it has finished becoming an answer.',
+    image: 'img/athena/cover-ideas.jpg',
+    alt: 'A bronze owl rim-lit in gold against black',
+  },
+  {
+    latin: 'TEMPUS FUGIT',
+    en: 'Time flies — write it down.',
+    note: 'Every essay is a bottle thrown against the weather of forgetting.',
+    image: 'img/athena/featured.jpg',
+    alt: 'A manuscript and brass compass on black marble',
+  },
+]
+
 export const nav = [
   { label: 'HOME', to: '/' },
   { label: 'STORIES', to: '/stories' },
@@ -34,36 +61,42 @@ export const categories: Category[] = [
     name: 'REFLECTIONS',
     description:
       'Quiet essays on attention, memory, and the inner weather of an examined life.',
+    image: 'img/athena/cover-reflections.jpg',
   },
   {
     slug: 'culture',
     name: 'CULTURE',
     description:
       'Theatre, ritual, art and the stories civilisations tell about themselves.',
+    image: 'img/athena/cover-culture.jpg',
   },
   {
     slug: 'perspectives',
     name: 'PERSPECTIVES',
     description:
       'Arguments and observations that tilt the world a few degrees off centre.',
+    image: 'img/athena/cover-perspectives.jpg',
   },
   {
     slug: 'personal-stories',
     name: 'PERSONAL STORIES',
     description:
       'True accounts of ordinary days — the ones that quietly make a life.',
+    image: 'img/athena/cover-stories.jpg',
   },
   {
     slug: 'creative-writing',
     name: 'CREATIVE WRITING',
     description:
       'Fiction, fragments and experiments in language, shaped by hand.',
+    image: 'img/athena/cover-creative.jpg',
   },
   {
     slug: 'ideas-thoughts',
     name: 'IDEAS & THOUGHTS',
     description:
       'Loose threads of inquiry: philosophy, curiosity, and the life of the mind.',
+    image: 'img/athena/cover-ideas.jpg',
   },
 ]
 

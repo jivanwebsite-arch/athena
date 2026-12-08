@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
+import { getLenis } from '../lib/lenis'
 
 interface Props {
   items: string[]
@@ -32,7 +33,33 @@ export default function Marquee({
       ease: 'none',
       repeat: -1,
     })
+
+    /* Scroll velocity drives the marquee: fast scrolling accelerates it,
+       idle returns it to its calm base speed. Lenis is initialised by App
+       after children mount, so retry for a frame or two until it exists. */
+    const onScroll = (instance: { velocity: number }) => {
+      const speed = 1 + Math.min(Math.abs(instance.velocity) / 26, 2.2)
+      gsap.to(tween, { timeScale: speed, duration: 0.5, ease: 'power2', overwrite: 'auto' })
+    }
+
+    let cancelled = false
+    let detach: (() => void) | null = null
+    let attempts = 0
+    const tryAttach = () => {
+      if (cancelled) return
+      const lenis = getLenis()
+      if (lenis) {
+        lenis.on('scroll', onScroll)
+        detach = () => lenis.off('scroll', onScroll)
+        return
+      }
+      if (++attempts < 180) requestAnimationFrame(tryAttach)
+    }
+    requestAnimationFrame(tryAttach)
+
     return () => {
+      cancelled = true
+      detach?.()
       tween.kill()
       gsap.set(wrap, { xPercent: 0 })
     }

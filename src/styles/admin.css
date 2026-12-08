@@ -6,7 +6,7 @@
 
 .desk {
   min-height: 100vh;
-  padding-top: 5rem; /* clear the fixed nav */
+  padding-top: calc(var(--nav-h) + 0.6rem); /* clear the fixed nav */
   animation: desk-in 0.45s var(--ease) both;
 }
 
@@ -29,7 +29,7 @@
 
 .desk__bar {
   position: sticky;
-  top: 5rem;
+  top: var(--nav-h);
   z-index: 90;
   background: rgba(9, 9, 9, 0.92);
   backdrop-filter: blur(10px);
@@ -768,6 +768,7 @@ tr:hover .desk-rowbtn {
   background: transparent;
   font-family: ui-monospace, 'SF Mono', Menlo, monospace;
   font-size: 0.86rem;
+  min-width: 0;
 }
 
 .desk-slug input:focus {
@@ -884,8 +885,8 @@ tr:hover .desk-rowbtn {
 }
 
 .block__tools button {
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 2.15rem;
+  height: 2.15rem;
   display: grid;
   place-items: center;
   background: transparent;
@@ -1160,11 +1161,7 @@ tr:hover .desk-rowbtn {
   }
 
   .desk__bar {
-    top: 4rem;
-  }
-
-  .desk {
-    padding-top: 4rem;
+    top: var(--nav-h);
   }
 }
 
@@ -1216,6 +1213,22 @@ tr:hover .desk-rowbtn {
 @media (max-width: 47.5rem) {
   .desk__stats {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desk-preview {
+    padding: 2rem 1.25rem;
+  }
+
+  .desk-preview h1 {
+    font-size: 1.9rem;
+  }
+
+  .desk-dialog__panel {
+    padding: 1.4rem;
+  }
+
+  .desk__bar-inner {
+    padding-block: 0.7rem;
   }
 
   .desk__nav {

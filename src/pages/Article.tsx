@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap'
-import { revealWords, revealImage } from '../lib/motion'
+import { revealWords, revealImage, revealOnScroll } from '../lib/motion'
 import { takeCardRect } from '../lib/viewTransition'
 import {
   getArticle,
@@ -26,6 +26,13 @@ export default function ArticlePage({ slug }: { slug: string }) {
       if (!article) return
       const title = rootRef.current?.querySelector<HTMLElement>('.post__title')
       if (title) revealWords(title, 0.05)
+      if (rootRef.current) {
+        revealOnScroll(rootRef.current.querySelectorAll('.post__body > *'), 'top 92%')
+        revealOnScroll(
+          rootRef.current.querySelectorAll('.post__tags, .post__author, .pn, .post__related-grid > *'),
+          'top 93%',
+        )
+      }
       const hero = rootRef.current?.querySelector<HTMLElement>('.post__hero-frame')
       const from = takeCardRect(slug)
       if (hero && from && !prefersReducedMotion()) {

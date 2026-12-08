@@ -28,8 +28,25 @@
   width: 58%;
   height: 100%;
   overflow: hidden;
+  border-bottom-left-radius: 2.5rem;
   will-change: transform;
   transform-style: preserve-3d;
+}
+
+.hero__img-breath {
+  position: absolute;
+  inset: 0;
+  animation: hero-breathe 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes hero-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.055);
+  }
 }
 
 .hero__img {
@@ -37,7 +54,7 @@
   height: 118%;
   object-fit: cover;
   object-position: center 18%;
-  filter: contrast(1.05) brightness(0.92);
+  filter: contrast(1.06) brightness(0.98) saturate(1.03);
 }
 
 /* "The Lamp" — bright copy of the sculpture, revealed through a soft
@@ -107,14 +124,28 @@
 
 .hero__glow {
   position: absolute;
-  top: 18%;
-  right: 14%;
-  width: 34rem;
-  height: 34rem;
+  top: 14%;
+  right: 10%;
+  width: 42rem;
+  height: 42rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(214, 183, 90, 0.14) 0%, transparent 65%);
-  filter: blur(10px);
+  background: radial-gradient(circle, rgba(214, 183, 90, 0.2) 0%, rgba(214, 183, 90, 0.06) 45%, transparent 68%);
+  filter: blur(12px);
   pointer-events: none;
+}
+
+/* low crimson floor glow — depth under the sculpture */
+.hero::before {
+  content: '';
+  position: absolute;
+  left: -8%;
+  bottom: -24%;
+  width: 46rem;
+  height: 46rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(159, 24, 32, 0.17) 0%, transparent 62%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .hero__vignette {
@@ -148,6 +179,65 @@
   background: rgba(214, 183, 90, 0.05);
 }
 
+.hero__title-wrap {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.4rem;
+}
+
+/* architectural corner brackets frame the wordmark */
+.hero__title-wrap::before,
+.hero__title-wrap::after {
+  content: '';
+  position: absolute;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 0.0625rem solid rgba(214, 183, 90, 0.55);
+  opacity: 0;
+  animation: bracket-in 0.9s var(--ease) 1.65s forwards;
+  pointer-events: none;
+}
+.hero__title-wrap::before {
+  top: -0.9rem;
+  left: -1.1rem;
+  border-right: 0;
+  border-bottom: 0;
+}
+.hero__title-wrap::after {
+  bottom: -0.5rem;
+  right: -1.1rem;
+  border-left: 0;
+  border-top: 0;
+}
+@keyframes bracket-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* a light passes across the wordmark once, on arrival */
+.hero__sheen-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero__sheen {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(214, 183, 90, 0.32) 45%,
+    rgba(240, 234, 224, 0.28) 52%,
+    transparent 100%
+  );
+  transform: translateX(-160%);
+}
+
 .hero__title {
   font-size: var(--fs-hero);
   font-weight: 700;
@@ -155,6 +245,20 @@
   line-height: 0.94;
   color: var(--white);
   text-transform: uppercase;
+  text-shadow: 0 0 5rem rgba(214, 183, 90, 0.22);
+}
+
+/* characters catch a gold kiss at their feet */
+.hero__title .char {
+  background: linear-gradient(180deg, #f6f2e9 0%, #f0eae0 58%, rgba(214, 183, 90, 0.95) 150%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero__title .hero__dot,
+.hero__title .hero__dot .char {
+  background: none;
+  -webkit-text-fill-color: var(--crimson);
 }
 
 .hero__title .hero__dot {
@@ -261,7 +365,8 @@
   }
   .hero__img-wrap {
     width: 100%;
-    opacity: 0.7;
+    opacity: 0.8;
+    border-bottom-left-radius: 0;
   }
   .hero__img-wrap::after {
     background:
@@ -475,6 +580,11 @@
   overflow: hidden;
   aspect-ratio: 4 / 3;
   background: var(--black);
+  border-radius: var(--r-card);
+  transition: box-shadow 0.6s var(--ease);
+}
+.featured:hover .featured__media {
+  box-shadow: 0 1.4rem 3.4rem rgba(0, 0, 0, 0.5);
 }
 .featured__media img {
   width: 100%;
@@ -674,6 +784,11 @@
   overflow: hidden;
   background: var(--charcoal);
   aspect-ratio: 4 / 3;
+  border-radius: var(--r-card);
+  transition: box-shadow 0.6s var(--ease);
+}
+.story:hover .story__media {
+  box-shadow: 0 1.4rem 3.4rem rgba(0, 0, 0, 0.5);
 }
 
 /* gold accent line draws in across the top of the frame */
@@ -747,11 +862,17 @@
 }
 
 /* stream-tinted media hairline: warm gold vs neutral */
+.story__media::after {
+  transition: border-color 0.5s var(--ease);
+}
 .story--ancient .story__media::after {
   border: 0.0625rem solid rgba(214, 183, 90, 0.14);
 }
 .story--modern .story__media::after {
   border: 0.0625rem solid var(--line);
+}
+.story:hover .story__media::after {
+  border-color: rgba(214, 183, 90, 0.5);
 }
 
 .story__cat {
@@ -979,6 +1100,7 @@
   aspect-ratio: 3 / 4;
   background: var(--charcoal);
   position: relative;
+  border-radius: var(--r-card);
 }
 .philosophy__media img {
   width: 100%;
@@ -1141,6 +1263,7 @@
   aspect-ratio: 4 / 5;
   background: var(--charcoal);
   border: 0.0625rem solid var(--line);
+  border-radius: var(--r-card);
   position: relative;
 }
 .horizon__media img {
@@ -1204,6 +1327,14 @@
   }
   .story:hover {
     transform: none;
+  }
+  .hero__img-breath {
+    animation: none;
+  }
+  .hero__title-wrap::before,
+  .hero__title-wrap::after {
+    animation: none;
+    opacity: 1;
   }
 }
 

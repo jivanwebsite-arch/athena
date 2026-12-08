@@ -96,6 +96,7 @@ export default function Home() {
         gsap.to(el, {
           autoAlpha: 1,
           y: 0,
+          scale: 1,
           duration: 0.75,
           ease: 'expo.out',
           scrollTrigger: { trigger: el, start: 'top 86%', once: true },

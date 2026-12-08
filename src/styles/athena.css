@@ -37,6 +37,11 @@
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --dur: 0.55s;
+
+  /* Modern radii — smooth borders across the system */
+  --r-card: 1rem;
+  --r-md: 0.6rem;
+  --r-pill: 999px;
 }
 
 /* Display type scales down on small screens so single-word page titles
@@ -206,13 +211,14 @@ h4 {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   line-height: 1;
-  border-radius: 0;
+  border-radius: var(--r-pill);
   position: relative;
   overflow: hidden;
   transition:
     color var(--dur) var(--ease),
     background-color var(--dur) var(--ease),
     border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
     transform var(--dur) var(--ease);
 }
 
@@ -237,6 +243,7 @@ h4 {
 }
 .btn--gold:hover {
   color: var(--black);
+  box-shadow: 0 0.5rem 1.8rem rgba(214, 183, 90, 0.28);
 }
 
 .btn--crimson {
@@ -270,7 +277,7 @@ h4 {
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     opacity: 0;
-    transform: translateY(2.5rem);
+    transform: translateY(2.5rem) scale(0.985);
   }
 }
 
@@ -384,9 +391,14 @@ h4 {
   color: var(--white);
   padding: 0.55rem 0.9rem;
   border: 0.0625rem solid var(--line-strong);
+  border-radius: var(--r-pill);
   transition:
     border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
     color var(--dur) var(--ease);
+}
+.nav__menu-btn:hover {
+  box-shadow: 0 0 1.4rem rgba(214, 183, 90, 0.18);
 }
 .nav__menu-btn:hover {
   border-color: var(--gold);
@@ -442,6 +454,7 @@ h4 {
   display: grid;
   place-items: center;
   border: 0.0625rem solid var(--line-strong);
+  border-radius: 0.75rem;
   color: var(--ivory);
   font-size: 1.2rem;
   transition:
@@ -683,6 +696,7 @@ html.has-cursor .cursor-ring {
   width: 18.5rem;
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  border-radius: 0.9rem;
   border: 0.0625rem solid var(--line-strong);
   z-index: 590;
   pointer-events: none;
@@ -957,6 +971,7 @@ html.has-cursor .cursor-ring {
   background: rgba(6, 6, 6, 0.92);
   border: 0.0625rem solid var(--line);
   padding: 0.4rem 0.75rem;
+  border-radius: 0.5rem;
   opacity: 0;
   pointer-events: none;
   transition:

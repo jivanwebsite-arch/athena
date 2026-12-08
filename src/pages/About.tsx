@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
-import { carveText, revealWords, revealImage, parallax } from '../lib/motion'
+import { carveText, revealPageHead, revealWords, revealImage, parallax } from '../lib/motion'
 import { site } from '../content/site'
 
 /**
@@ -13,6 +13,7 @@ export default function About() {
     () => {
       const title = rootRef.current?.querySelector<HTMLElement>('.page-head__title')
       if (title) carveText(title)
+      if (rootRef.current) revealPageHead(rootRef.current)
 
       rootRef.current?.querySelectorAll<HTMLElement>('[data-reveal-image]').forEach((el) => {
         revealImage(el)

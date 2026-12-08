@@ -25,11 +25,16 @@
   color: var(--grey);
   padding: 0.75rem 1.15rem;
   border: 0.0625rem solid var(--line);
+  border-radius: var(--r-pill);
   background: transparent;
   transition:
     color 0.35s var(--ease),
     border-color 0.35s var(--ease),
-    background 0.35s var(--ease);
+    background 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+.chip:hover {
+  box-shadow: 0 0 1.4rem rgba(214, 183, 90, 0.14);
 }
 .chip:hover {
   color: var(--ivory);
@@ -192,10 +197,12 @@
   padding: 2.4rem 2.2rem;
   background: var(--charcoal);
   border: 0.0625rem solid var(--line);
+  border-radius: var(--r-card);
   overflow: hidden;
   min-height: 15rem;
   transition:
     border-color 0.45s var(--ease),
+    box-shadow 0.45s var(--ease),
     transform 0.45s var(--ease);
 }
 .catcard::before {
@@ -226,6 +233,7 @@
 .catcard:hover {
   border-color: var(--gold-dim);
   transform: translateY(-0.35rem);
+  box-shadow: 0 1.5rem 3.4rem rgba(0, 0, 0, 0.42);
 }
 .catcard:hover::before {
   transform: scaleX(1);
@@ -343,6 +351,7 @@
   overflow: hidden;
   aspect-ratio: 4 / 5;
   background: var(--charcoal);
+  border-radius: var(--r-card);
   position: relative;
 }
 .about__media img {

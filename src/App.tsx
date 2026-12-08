@@ -12,6 +12,10 @@ import ArticlePage from './pages/Article'
 import Stories from './pages/Stories'
 import Categories from './pages/Categories'
 import About from './pages/About'
+import Dashboard from './pages/admin/Dashboard'
+import ManagePosts from './pages/admin/ManagePosts'
+import Settings from './pages/admin/Settings'
+import Editor from './pages/admin/Editor'
 
 function NotFound() {
   return (
@@ -30,7 +34,7 @@ function NotFound() {
 }
 
 function renderRoute(route: Route) {
-  const [head, param] = route.parts
+  const [head, param, sub] = route.parts
   switch (head) {
     case undefined:
       return <Home />
@@ -44,6 +48,13 @@ function renderRoute(route: Route) {
       return <Categories />
     case 'about':
       return <About />
+    case 'admin':
+      if (!param) return <Dashboard />
+      if (param === 'new') return <Editor mode="new" />
+      if (param === 'edit') return sub ? <Editor mode="edit" slug={sub} /> : <NotFound />
+      if (param === 'posts') return <ManagePosts />
+      if (param === 'settings') return <Settings />
+      return <NotFound />
     default:
       return <NotFound />
   }
@@ -74,6 +85,8 @@ export default function App() {
     if (head === 'article' && param) {
       const a = getArticle(param)
       document.title = a ? `${a.title} — ATHENA` : 'Story — ATHENA'
+    } else if (head === 'admin') {
+      document.title = 'Editorial Desk — ATHENA'
     } else if (head) {
       const label = head.charAt(0).toUpperCase() + head.slice(1).replace('-', ' ')
       document.title = `${label} — ATHENA`
@@ -169,7 +182,7 @@ export default function App() {
         {renderRoute(display)}
       </main>
 
-      <Footer />
+      {display.parts[0] === 'admin' ? null : <Footer />}
 
       <div className="transition" ref={overlayRef} aria-hidden="true">
         <span className="transition__mark" ref={markRef}>

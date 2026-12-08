@@ -154,6 +154,38 @@ n = root2.querySelectorAll('.story').length
 if (n !== 1) errors.push(`#/category/culture expected 1 card, got ${n}`)
 if (!root2.querySelector('.chip.is-active')) errors.push('category filter chip not active')
 
+/* ── editorial desk ── */
+root2 = await go('#/admin')
+if (!root2.querySelector('.desk__bar')) errors.push('#/admin desk bar missing')
+const stats = root2.querySelectorAll('.desk-stat').length
+if (stats !== 4) errors.push(`#/admin expected 4 stat cards, got ${stats}`)
+if (!/Editorial Desk/i.test(root2.querySelector('h1')?.textContent ?? '')) {
+  errors.push('#/admin h1 wrong: ' + root2.querySelector('h1')?.textContent)
+}
+
+root2 = await go('#/admin/new')
+if (!root2.querySelector('.desk-editor')) errors.push('#/admin/new editor missing')
+if (!root2.querySelector('.desk-field--title input')) errors.push('#/admin/new title field missing')
+if (root2.querySelectorAll('.block').length < 1) errors.push('#/admin/new initial block missing')
+if (!root2.querySelector('.desk-card')) errors.push('#/admin/new side cards missing')
+
+root2 = await go('#/admin/posts')
+const deskRows = root2.querySelectorAll('.desk-table tbody tr').length
+if (deskRows !== 7) errors.push(`#/admin/posts expected 7 rows, got ${deskRows}`)
+
+root2 = await go('#/admin/settings')
+if (!root2.querySelector('.desk-form')) errors.push('#/admin/settings form missing')
+if (!/Create a token/i.test(root2.textContent ?? '')) errors.push('#/admin/settings help missing')
+
+root2 = await go('#/admin/edit/the-library-at-the-end-of-sleep')
+const titleInput = root2.querySelector('.desk-field--title input')
+if (!titleInput || titleInput.value !== 'The Library at the End of Sleep') {
+  errors.push('#/admin/edit did not load the story into the form')
+}
+
+root2 = await go('#/admin/definitely-not-a-page')
+if (root2.querySelector('.desk__bar')) errors.push('unknown admin route should 404')
+
 root2 = await go('#/article/marble-has-a-memory')
 if (!/Marble Has a Memory/.test(root2.querySelector('h1')?.textContent ?? '')) {
   errors.push('article h1 wrong: ' + root2.querySelector('h1')?.textContent)

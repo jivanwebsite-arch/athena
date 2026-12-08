@@ -53,6 +53,9 @@ export default function Footer() {
         <div>
           <p className="footer__col-title">Colophon</p>
           <div className="footer__col-links">
+            <Link to="/admin" className="footer__col-link">
+              Editorial Desk
+            </Link>
             <span className="footer__col-link" style={{ fontStyle: 'italic', color: 'var(--grey)' }}>
               {site.motto}
             </span>

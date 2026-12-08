@@ -36,19 +36,38 @@ src/
 public/img/athena/       # original generated editorial imagery
 ```
 
-## Publishing a story
+## The Editorial Desk (admin panel & dashboard)
 
-1. Open `src/content/articles.ts`.
-2. Copy any article object; give it a unique `slug`.
-3. Fill in title, category (a slug from `site.ts`), date, readingTime,
-   cover image, excerpt, tags, author and `body` blocks
-   (`p`, `h2`, `quote`, `image`).
-4. Drop the cover into `public/img/athena/` and reference it as
+Open **`#/admin`** (footer → *Editorial Desk*). A no-backend publishing
+studio for this static site:
+
+- **Dashboard** — story/topic/word counts, recent stories, local drafts,
+  GitHub connection state, latest deploy status.
+- **Stories** — list, edit, and remove posts (each change ships as a PR).
+- **New story / editor** — title, auto-slug, topic, date, tags, excerpt,
+  cover upload, block body (paragraph / heading / quote / image),
+  live preview, local autosaved drafts, validation.
+- **Settings** — GitHub connection: owner, repository, branch, and a
+  fine-grained personal access token (Permissions: *Contents* read/write,
+  *Pull requests* read/write, *Actions* read). The token is stored only
+  in the browser's `localStorage` and sent only to `api.github.com`.
+
+**Publish flow:** branch → commit `public/img/athena/uploads/*` →
+rewrite `src/content/posts.json` → open PR → *Merge & go live* → GitHub
+Actions deploys (~30 s). Without a token, **Export posts.json** downloads
+the file for a manual commit.
+
+Story data lives in `src/content/posts.json`; types and helpers stay in
+`src/content/articles.ts`.
+
+### Publishing by hand (no desk)
+
+1. Edit `src/content/posts.json` (or use the desk's Export).
+2. Add the cover to `public/img/athena/` → reference as
    `img/athena/your-image.jpg`.
-5. Mark one article `featured: true` to lead the homepage.
-
-No backend, no build step beyond `npm run build` — content is type-safe
-and validated by the compiler.
+3. Blocks: `{ type: 'p' | 'h2' | 'quote', text }` or
+   `{ type: 'image', src, alt, caption? }`.
+4. Mark one story `"featured": true` to lead the homepage.
 
 ## Routes (hash-based, GitHub-Pages safe)
 
@@ -60,6 +79,11 @@ and validated by the compiler.
 | `#/article/:slug`        | Article reading experience        |
 | `#/categories`           | Category index                    |
 | `#/about`                | About ATHENA                      |
+| `#/admin`                | Editorial Desk — dashboard        |
+| `#/admin/posts`          | Editorial Desk — manage stories   |
+| `#/admin/new`            | Editorial Desk — write a story    |
+| `#/admin/edit/:slug`     | Editorial Desk — edit a story     |
+| `#/admin/settings`       | Editorial Desk — GitHub connection |
 
 ## Development
 

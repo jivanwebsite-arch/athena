@@ -23,6 +23,9 @@ export interface Author {
   bio: string
 }
 
+/** Editorial stream — separates classical from contemporary voices. */
+export type Stream = 'ancient' | 'modern'
+
 export interface Article {
   slug: string
   title: string
@@ -34,6 +37,8 @@ export interface Article {
   coverAlt: string
   excerpt: string
   tags: string[]
+  /** 'ancient' = classical/mythological essays · 'modern' = contemporary commentary */
+  stream?: Stream
   featured?: boolean
   author: Author
   body: Block[]

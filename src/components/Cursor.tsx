@@ -86,7 +86,10 @@ export default function Cursor() {
         const r = magnet.getBoundingClientRect()
         const mx = e.clientX - (r.left + r.width / 2)
         const my = e.clientY - (r.top + r.height / 2)
-        gsap.to(magnet, { x: mx * 0.28, y: my * 0.28, duration: 0.4, ease: 'power3.out' })
+        /* strength is tunable per element: data-magnetic="0.07" for cards */
+        const raw = Number.parseFloat(magnet.dataset.magnetic || '')
+        const strength = Number.isFinite(raw) && raw > 0 ? raw : 0.28
+        gsap.to(magnet, { x: mx * strength, y: my * strength, duration: 0.4, ease: 'power3.out' })
       }
     }
 

@@ -63,7 +63,8 @@
         "type": "p",
         "text": "So this is an invitation to read slowly, to disagree in the margins, to keep the lamp on a little longer than practical. The library at the end of sleep does not close. It only dims its lights for those who stop walking."
       }
-    ]
+    ],
+    "stream": "modern"
   },
   {
     "slug": "marble-has-a-memory",
@@ -114,7 +115,8 @@
         "type": "p",
         "text": "Marble remembers. The question it asks of us is simple: what will your surfaces record — haste, or attention?"
       }
-    ]
+    ],
+    "stream": "ancient"
   },
   {
     "slug": "the-stage-remembers",
@@ -167,7 +169,8 @@
         "type": "p",
         "text": "Why do we keep building stages? Because a society without a stage has no safe place to argue with itself. The drama lets us rehearse conflict, grief, and desire at a distance — and applause is the sound of a crowd recognising its own weather. The stage remembers every audience it has ever held. We should be careful what we applaud into being."
       }
-    ]
+    ],
+    "stream": "ancient"
   },
   {
     "slug": "a-handful-of-ordinary-days",
@@ -218,7 +221,8 @@
         "type": "p",
         "text": "This is my argument for personal stories: not that the famous deserve more pages, but that the ordinary deserve better looking. Somewhere, right now, someone is folding a sheet as if it mattered. It does."
       }
-    ]
+    ],
+    "stream": "modern"
   },
   {
     "slug": "verbs-for-the-unfinished",
@@ -283,7 +287,8 @@
         "type": "p",
         "text": "The woman read it, nodded once, and left the coin. The machines, when they analysed the mark, could parse the glyphs but not the warmth in them. They filed it under: unfinished. Elian filed it under: done. Both, it turns out, were correct — and that is the whole story of language, and perhaps of everything else we bother to write down."
       }
-    ]
+    ],
+    "stream": "modern"
   },
   {
     "slug": "the-architecture-of-doubt",
@@ -334,7 +339,8 @@
         "type": "p",
         "text": "Build your convictions, then. But build them with arches: open at the top, honest about the gaps, strong precisely because they admit where the light gets in."
       }
-    ]
+    ],
+    "stream": "modern"
   },
   {
     "slug": "an-owl-for-the-night-shift",
@@ -381,6 +387,7 @@
         "type": "p",
         "text": "Memento vivere. Remember to live — and living, it turns out, mostly means staying curious past the point of convenience."
       }
-    ]
+    ],
+    "stream": "ancient"
   }
 ]

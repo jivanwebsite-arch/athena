@@ -11,9 +11,9 @@ export function revealWords(el: HTMLElement, delay = 0) {
   const split = new SplitText(el, { type: 'words', wordsClass: 'word', mask: 'words' })
   return gsap.from(split.words, {
     yPercent: 115,
-    duration: 1.05,
-    ease: 'power4.out',
-    stagger: 0.055,
+    duration: 0.8,
+    ease: 'expo.out',
+    stagger: 0.05,
     delay,
     scrollTrigger: { trigger: el, start: 'top 86%', once: true },
   })
@@ -29,8 +29,8 @@ export function revealGroup(
   return gsap.from(els, {
     autoAlpha: 0,
     y: opts.y ?? 44,
-    duration: 1,
-    ease: 'power3.out',
+    duration: 0.75,
+    ease: 'expo.out',
     stagger: opts.stagger ?? 0.09,
     scrollTrigger: { trigger, start: opts.start ?? 'top 84%', once: true },
   })

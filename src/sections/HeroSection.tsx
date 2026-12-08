@@ -203,7 +203,7 @@ export default function HeroSection() {
 
       <div className="hero__content">
         <div className="hero__eyebrow">
-          <span>Independent digital journal · Est. MMXXVI</span>
+          <span>Issue Nº I · Independent digital journal · Est. MMXXVI</span>
         </div>
         <h1 className="hero__title">
           ATHENA<span className="hero__dot">.</span>

@@ -322,6 +322,17 @@ export default function Editor({ mode, slug }: Props) {
               {errors.category ? <p className="desk-err">{errors.category}</p> : null}
 
               <label className="desk-field">
+                <span>Stream</span>
+                <select
+                  value={form.stream}
+                  onChange={(e) => patch({ stream: e.target.value === 'ancient' ? 'ancient' : 'modern' })}
+                >
+                  <option value="ancient">Ancient Wisdom — classical &amp; mythological</option>
+                  <option value="modern">Modern Perspectives — contemporary</option>
+                </select>
+              </label>
+
+              <label className="desk-field">
                 <span>Publish date</span>
                 <input
                   type="date"

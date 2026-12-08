@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap'
 import { revealWords, revealImage } from '../lib/motion'
+import { takeCardRect } from '../lib/viewTransition'
 import {
   getArticle,
   adjacentArticles,
@@ -26,7 +27,38 @@ export default function ArticlePage({ slug }: { slug: string }) {
       const title = rootRef.current?.querySelector<HTMLElement>('.post__title')
       if (title) revealWords(title, 0.05)
       const hero = rootRef.current?.querySelector<HTMLElement>('.post__hero-frame')
-      if (hero) revealImage(hero)
+      const from = takeCardRect(slug)
+      if (hero && from && !prefersReducedMotion()) {
+        /* Shared element: the essay's hero grows out of the card cover
+           the reader just clicked (delayed to ride the curtain lift). */
+        const to = hero.getBoundingClientRect()
+        if (to.width > 0) {
+          gsap.fromTo(
+            hero,
+            {
+              x: from.left - to.left,
+              y: from.top - to.top,
+              scaleX: from.width / to.width,
+              scaleY: from.height / to.height,
+              transformOrigin: 'top left',
+            },
+            {
+              x: 0,
+              y: 0,
+              scaleX: 1,
+              scaleY: 1,
+              duration: 1,
+              delay: 0.5,
+              ease: 'expo.out',
+              immediateRender: true,
+            },
+          )
+        } else if (hero) {
+          revealImage(hero)
+        }
+      } else if (hero) {
+        revealImage(hero)
+      }
       if (prefersReducedMotion()) return
       rootRef.current
         ?.querySelectorAll<HTMLElement>('.post__head-inner > .post__cat, .post__head-inner > .post__dek, .post__head-inner > .post__meta')

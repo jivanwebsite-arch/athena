@@ -81,6 +81,57 @@ export default function Stories({ category }: Props) {
 
         {list.length === 0 ? (
           <p className="archive__empty">No stories here yet — the owl is still writing.</p>
+        ) : !active ? (
+          /* Unfiltered: the two editorial streams, each with its own voice */
+          <div className="streams">
+            <section className="stream stream--ancient" aria-label="Ancient Wisdom">
+              <header className="stream__head">
+                <span className="stream__num" aria-hidden="true">
+                  I
+                </span>
+                <div>
+                  <h2 className="stream__title">Ancient Wisdom</h2>
+                  <p className="stream__sub">Classical and mythological essays</p>
+                </div>
+              </header>
+              <div className="archive__grid">
+                {list
+                  .filter((a) => (a.stream ?? 'modern') === 'ancient')
+                  .map((article, i) => (
+                    <div key={article.slug} className="reveal">
+                      <StoryCard
+                        article={article}
+                        variant={i % 3 === 0 ? 'tall' : i % 3 === 2 ? 'wide' : 'default'}
+                      />
+                    </div>
+                  ))}
+              </div>
+            </section>
+
+            <section className="stream stream--modern" aria-label="Modern Perspectives">
+              <header className="stream__head">
+                <span className="stream__num" aria-hidden="true">
+                  II
+                </span>
+                <div>
+                  <h2 className="stream__title">Modern Perspectives</h2>
+                  <p className="stream__sub">Contemporary commentary and craft</p>
+                </div>
+              </header>
+              <div className="archive__grid">
+                {list
+                  .filter((a) => (a.stream ?? 'modern') === 'modern')
+                  .map((article, i) => (
+                    <div key={article.slug} className="reveal">
+                      <StoryCard
+                        article={article}
+                        variant={i % 4 === 1 ? 'wide' : 'default'}
+                      />
+                    </div>
+                  ))}
+              </div>
+            </section>
+          </div>
         ) : (
           <div className="archive__grid">
             {list.map((article, i) => (

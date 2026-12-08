@@ -1,5 +1,5 @@
 /** Shared helpers for the Editorial Desk (forms, validation, formatting). */
-import type { Article, Block } from '../content/articles'
+import type { Article, Block, Stream } from '../content/articles'
 
 export function slugify(input: string): string {
   return input
@@ -70,6 +70,7 @@ export interface EditorForm {
   slug: string
   title: string
   category: string
+  stream: Stream
   date: string
   excerpt: string
   cover: string
@@ -84,6 +85,7 @@ export function emptyForm(): EditorForm {
     slug: '',
     title: '',
     category: '',
+    stream: 'modern',
     date: todayIso(),
     excerpt: '',
     cover: '',
@@ -110,6 +112,7 @@ export function formToArticle(form: EditorForm): Article {
     coverAlt: form.coverAlt.trim() || form.title.trim(),
     excerpt: form.excerpt.trim(),
     tags,
+    stream: form.stream,
     ...(form.featured ? { featured: true } : {}),
     author: {
       name: 'The Editors',
@@ -130,6 +133,7 @@ export function articleToForm(a: Article): EditorForm {
     cover: a.cover,
     coverAlt: a.coverAlt,
     tags: a.tags.join(', '),
+    stream: a.stream ?? 'modern',
     featured: Boolean(a.featured),
     blocks: a.body.map((b) => ({ ...b })),
   }

@@ -192,10 +192,13 @@
   color: var(--gold);
 }
 
+/* Inline callout — gold hairline frame, architectural */
 .post__body blockquote {
   margin-block: 2.4em;
-  padding: 0.4em 0 0.4em 1.6em;
-  border-left: 0.1875rem solid var(--crimson);
+  padding: 1.1em 1.4em;
+  border: 0.0625rem solid rgba(214, 183, 90, 0.15);
+  border-left: 0.1875rem solid var(--gold);
+  background: rgba(214, 183, 90, 0.045);
   font-size: 1.75rem;
   font-style: italic;
   line-height: 1.45;

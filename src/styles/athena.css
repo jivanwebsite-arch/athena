@@ -5,18 +5,20 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
-  --black: #090909;
-  --charcoal: #151515;
+  /* Brief palette — sacred, architectural, gold-lit */
+  --black: #060606;
+  --charcoal: #141414;
+  --surface: #0e0e0e;
   --crimson: #9f1820;
   --crimson-deep: #7a1219;
   --gold: #d6b75a;
   --gold-dim: rgba(214, 183, 90, 0.35);
-  --ivory: #d8d0c1;
+  --ivory: #e6e0d4;
   --white: #f0eae0;
-  --grey: #858585;
+  --grey: #8e8a83;
 
-  --line: rgba(216, 208, 193, 0.14);
-  --line-strong: rgba(216, 208, 193, 0.32);
+  --line: rgba(214, 183, 90, 0.15);
+  --line-strong: rgba(214, 183, 90, 0.35);
 
   --font-display: 'Cinzel Variable', 'Cormorant Garamond', serif;
   --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', serif;
@@ -307,7 +309,7 @@ h4 {
 }
 
 .nav.is-scrolled {
-  background: rgba(9, 9, 9, 0.85);
+  background: rgba(6, 6, 6, 0.85);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--line);
@@ -788,7 +790,7 @@ html.has-cursor .cursor-ring {
   line-height: 0.95;
   text-align: center;
   color: transparent;
-  -webkit-text-stroke: 0.0625rem rgba(216, 208, 193, 0.3);
+  -webkit-text-stroke: 0.0625rem rgba(230, 224, 212, 0.3);
   user-select: none;
   transition: -webkit-text-stroke-color 0.6s var(--ease);
 }
@@ -952,7 +954,7 @@ html.has-cursor .cursor-ring {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ivory);
-  background: rgba(9, 9, 9, 0.92);
+  background: rgba(6, 6, 6, 0.92);
   border: 0.0625rem solid var(--line);
   padding: 0.4rem 0.75rem;
   opacity: 0;

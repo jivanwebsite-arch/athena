@@ -149,10 +149,14 @@ if (!/STOR/i.test(root2.querySelector('h1')?.textContent ?? '')) {
   errors.push('#/stories h1 wrong: ' + root2.querySelector('h1')?.textContent)
 }
 
+const streamBlocks = root2.querySelectorAll('.stream').length
+if (streamBlocks !== 2) errors.push(`#/stories expected 2 stream blocks, got ${streamBlocks}`)
+
 root2 = await go('#/category/culture')
 n = root2.querySelectorAll('.story').length
 if (n !== 1) errors.push(`#/category/culture expected 1 card, got ${n}`)
 if (!root2.querySelector('.chip.is-active')) errors.push('category filter chip not active')
+if (root2.querySelectorAll('.stream').length !== 0) errors.push('category view should be a flat grid')
 
 /* ── editorial desk ── */
 root2 = await go('#/admin')

@@ -20,7 +20,7 @@ export default function StoryCard({ article, variant = 'default' }: Props) {
   const mod = variant === 'default' ? '' : ` story--${variant}`
   const stream = article.stream ?? 'modern'
   return (
-    <article className={`story story--${stream}${mod}`}>
+    <article className={`story story--${stream}${mod}`} data-tilt="5">
       <Link
         to={`/article/${article.slug}`}
         className="story__media"

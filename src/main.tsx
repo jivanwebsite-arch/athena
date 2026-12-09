@@ -1,9 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
-import '@fontsource-variable/cinzel'
-import '@fontsource-variable/cormorant-garamond'
 import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/inter-tight'
 
 import './styles/athena.css'
 import './styles/home.css'

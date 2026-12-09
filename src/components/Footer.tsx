@@ -71,7 +71,7 @@ export default function Footer() {
 
       <div className="footer__bottom">
         <span>{site.copyright}</span>
-        <span>Set in Cinzel, Cormorant &amp; Space Grotesk</span>
+        <span>Set in Space Grotesk &amp; Inter Tight</span>
         <a
           href="#top"
           className="footer__top-link"

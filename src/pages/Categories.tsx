@@ -47,6 +47,7 @@ export default function Categories() {
                 key={cat.slug}
                 to={`/category/${cat.slug}`}
                 className="catcard reveal"
+                data-tilt="6"
                 data-cursor="EXPLORE"
               >
                 <span className="catcard__num">{String(i + 1).padStart(2, '0')} / 06</span>

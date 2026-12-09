@@ -3,6 +3,7 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from './lib/gsap'
 import { initLenis, getLenis, destroyLenis } from './lib/lenis'
 import { useRoute, Link, type Route } from './lib/router'
 import { refreshAfterLayout } from './lib/motion'
+import { initTilt } from './lib/tilt'
 import { getArticle } from './content/articles'
 import Cursor from './components/Cursor'
 import Nav from './components/Nav'
@@ -71,10 +72,12 @@ export default function App() {
   useEffect(() => {
     initLenis()
     refreshAfterLayout()
+    const killTilt = initTilt()
     const onWinLoad = () => ScrollTrigger.refresh()
     window.addEventListener('load', onWinLoad)
     return () => {
       window.removeEventListener('load', onWinLoad)
+      killTilt()
       destroyLenis()
     }
   }, [])

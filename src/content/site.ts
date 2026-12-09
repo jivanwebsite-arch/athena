@@ -18,6 +18,8 @@ export const site = {
   heroLine2: 'WORDS ARE IMMORTAL.',
   heroStatement:
     'An independent space for stories, ideas, reflections, and perspectives beyond the ordinary.',
+  heroCtaFeatured: 'Read the featured story',
+  heroCtaBrowse: 'Browse stories',
   motto: 'Memento vivere — remember to live.',
   motto2: 'Sapere aude — dare to know.',
   copyright: '© 2026 ATHENA. An independent journal.',

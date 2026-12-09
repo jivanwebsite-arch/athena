@@ -48,9 +48,9 @@
   align-items: center;
   gap: 0.7rem;
   font-size: var(--fs-label);
-  letter-spacing: 0.26em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--crimson);
+  color: var(--crimson-ink);
   padding: 0.5rem 1rem;
   border: 0.0625rem solid rgba(159, 24, 32, 0.55);
   border-radius: var(--r-pill);
@@ -101,7 +101,7 @@
 .post__meta span:not(:last-child)::after {
   content: '·';
   margin-left: 1.4rem;
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 .post__hero {
@@ -256,7 +256,7 @@
 .post__tag {
   font-family: var(--font-sans);
   font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--grey);
   padding: 0.5rem 0.9rem;
@@ -313,9 +313,9 @@
 }
 .post__author-role {
   font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--crimson);
+  color: var(--crimson-ink);
   margin-top: 0.25rem;
 }
 .post__author-bio {

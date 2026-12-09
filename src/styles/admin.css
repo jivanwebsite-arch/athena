@@ -61,7 +61,7 @@
   font-family: var(--font-sans);
   font-size: 0.58rem;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold);
   margin-top: 0.15rem;
@@ -132,7 +132,7 @@
 .desk__eyebrow {
   font-family: var(--font-sans);
   font-size: 0.62rem;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 0.7rem;
@@ -188,7 +188,7 @@
 .desk-stat__label {
   font-family: var(--font-sans);
   font-size: 0.64rem;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--grey);
 }
@@ -235,7 +235,7 @@
   font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--grey);
   margin-bottom: 1rem;
@@ -328,7 +328,7 @@
   color: #6fc48a;
 }
 .is-bad {
-  color: #e2555f;
+  color: var(--crimson-ink);
 }
 .is-live {
   color: var(--gold);
@@ -421,7 +421,7 @@
   font-family: var(--font-sans);
   font-size: 0.6rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--grey);
   text-align: left;
@@ -544,7 +544,7 @@ tr:hover .desk-rowbtn {
   font-family: var(--font-sans);
   font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--grey);
   display: flex;
@@ -784,7 +784,7 @@ tr:hover .desk-rowbtn {
 .desk-err {
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  color: #e2555f;
+  color: var(--crimson-ink);
   margin-top: -0.5rem;
 }
 
@@ -799,7 +799,7 @@ tr:hover .desk-rowbtn {
 .desk-errlist li {
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  color: #e2555f;
+  color: var(--crimson-ink);
   padding-left: 1rem;
   position: relative;
 }
@@ -882,7 +882,7 @@ tr:hover .desk-rowbtn {
   font-family: var(--font-sans);
   font-size: 0.58rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -913,7 +913,7 @@ tr:hover .desk-rowbtn {
 }
 
 .block__tools button.is-danger:hover:not(:disabled) {
-  color: #e2555f;
+  color: var(--crimson-ink);
   border-color: rgba(226, 85, 95, 0.5);
 }
 
@@ -975,7 +975,7 @@ tr:hover .desk-rowbtn {
   place-items: center;
   font-family: var(--font-sans);
   font-size: 0.64rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #555;
 }
@@ -998,7 +998,7 @@ tr:hover .desk-rowbtn {
   font-family: var(--font-sans);
   font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--grey);
 }
@@ -1021,7 +1021,7 @@ tr:hover .desk-rowbtn {
 .desk-preview__meta {
   font-family: var(--font-sans);
   font-size: 0.64rem;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 1.2rem;
@@ -1076,7 +1076,7 @@ tr:hover .desk-rowbtn {
 .desk-dialog__eyebrow {
   font-family: var(--font-sans);
   font-size: 0.6rem;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 0.6rem;
@@ -1111,7 +1111,7 @@ tr:hover .desk-rowbtn {
 }
 
 .desk-dialog__log .is-error {
-  color: #e2555f;
+  color: var(--crimson-ink);
 }
 
 .desk-dialog__log .is-dim {
@@ -1135,7 +1135,7 @@ tr:hover .desk-rowbtn {
 .desk-dialog__error {
   font-family: var(--font-sans);
   font-size: 0.8rem;
-  color: #e2555f;
+  color: var(--crimson-ink);
   margin-top: 1rem;
 }
 

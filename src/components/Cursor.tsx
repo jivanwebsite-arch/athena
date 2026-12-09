@@ -29,12 +29,13 @@ export default function Cursor() {
     const ringY = gsap.quickTo(ring, 'y', { duration: 0.4, ease: 'power3' })
 
     let magnet: HTMLElement | null = null
+    const magnetMoves = new Map<HTMLElement, { x: (v: number) => void; y: (v: number) => void }>()
     let previewSrc = ''
     const pvX = preview ? gsap.quickTo(preview, 'x', { duration: 0.5, ease: 'power3' }) : null
     const pvY = preview ? gsap.quickTo(preview, 'y', { duration: 0.5, ease: 'power3' }) : null
 
     const releaseMagnet = () => {
-      if (magnet) gsap.to(magnet, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' })
+      if (magnet) gsap.to(magnet, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)', overwrite: 'auto' })
       magnet = null
     }
 
@@ -89,7 +90,17 @@ export default function Cursor() {
         /* strength is tunable per element: data-magnetic="0.07" for cards */
         const raw = Number.parseFloat(magnet.dataset.magnetic || '')
         const strength = Number.isFinite(raw) && raw > 0 ? raw : 0.28
-        gsap.to(magnet, { x: mx * strength, y: my * strength, duration: 0.4, ease: 'power3.out' })
+        /* one persistent quickTo per element — no tween stacking on mousemove */
+        let move = magnetMoves.get(magnet)
+        if (!move) {
+          move = {
+            x: gsap.quickTo(magnet, 'x', { duration: 0.4, ease: 'power3.out' }),
+            y: gsap.quickTo(magnet, 'y', { duration: 0.4, ease: 'power3.out' }),
+          }
+          magnetMoves.set(magnet, move)
+        }
+        move.x(mx * strength)
+        move.y(my * strength)
       }
     }
 

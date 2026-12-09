@@ -13,8 +13,13 @@ import './styles/admin.css'
 
 import App from './App'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+try {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+} catch {
+  /* Animation/boot failure: show everything statically. */
+  document.documentElement.classList.remove('is-js')
+}

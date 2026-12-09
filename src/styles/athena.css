@@ -10,6 +10,7 @@
   --charcoal: #141414;
   --surface: #0e0e0e;
   --crimson: #9f1820;
+  --crimson-ink: #e2555f; /* readable crimson for text (~5.5:1 on black) */
   --crimson-deep: #7a1219;
   --gold: #d6b75a;
   --gold-dim: rgba(214, 183, 90, 0.35);
@@ -171,7 +172,7 @@ h4 {
   font-family: var(--font-sans);
   font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   color: var(--grey);
 }
@@ -181,7 +182,7 @@ h4 {
 }
 
 .u-label--crimson {
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 .hairline {
@@ -208,7 +209,7 @@ h4 {
   font-family: var(--font-sans);
   font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   line-height: 1;
   border-radius: var(--r-pill);
@@ -275,7 +276,9 @@ h4 {
 /* ── Scroll reveals (JS-driven; static under reduced motion) ───────── */
 
 @media (prefers-reduced-motion: no-preference) {
-  .reveal {
+  /* Hidden only once JS has booted (html.is-js, set inline in <head>) —
+     if the bundle fails, content stays visible instead of vanishing. */
+  .is-js .reveal {
     opacity: 0;
     transform: translateY(2.5rem) scale(0.985);
   }
@@ -288,6 +291,10 @@ h4 {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+  /* Static band: one track, not a frozen duplicate */
+  .marquee__track[aria-hidden='true'] {
+    display: none;
   }
   .reveal {
     opacity: 1 !important;
@@ -352,7 +359,7 @@ h4 {
 
 .nav__link {
   font-size: var(--fs-label);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   color: var(--ivory);
   position: relative;
   padding-block: 0.4rem;
@@ -387,7 +394,7 @@ h4 {
   align-items: center;
   gap: 0.6rem;
   font-size: var(--fs-label);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   color: var(--white);
   padding: 0.55rem 0.9rem;
   border: 0.0625rem solid var(--line-strong);
@@ -464,7 +471,7 @@ h4 {
 }
 .menu__close:hover {
   border-color: var(--crimson);
-  color: var(--crimson);
+  color: var(--crimson-ink);
   transform: rotate(90deg);
 }
 
@@ -501,7 +508,7 @@ h4 {
 .menu__link .menu__num {
   font-family: var(--font-sans);
   font-size: var(--fs-label);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   color: var(--grey);
   transition: color 0.35s var(--ease);
 }
@@ -509,7 +516,7 @@ h4 {
   color: var(--gold);
 }
 .menu__link:hover .menu__num {
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 .menu__aside {
@@ -650,7 +657,7 @@ h4 {
   font-family: var(--font-sans);
   font-size: 0.6rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   color: var(--black);
   opacity: 0;
@@ -771,7 +778,7 @@ html.has-cursor .cursor-ring {
 
 .footer__col-title {
   font-size: var(--fs-label);
-  letter-spacing: 0.22em;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 1.1rem;
@@ -791,7 +798,7 @@ html.has-cursor .cursor-ring {
   transition: color 0.3s var(--ease);
 }
 .footer__col-link:hover {
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 .footer__wordmark {
@@ -965,7 +972,7 @@ html.has-cursor .cursor-ring {
   transform: translate(0.4rem, -50%);
   white-space: nowrap;
   font-size: 0.6rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ivory);
   background: rgba(6, 6, 6, 0.92);
@@ -1000,7 +1007,7 @@ html.has-cursor .cursor-ring {
   height: 200%;
   pointer-events: none;
   z-index: 250;
-  opacity: 0.05;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain-shift 9s steps(6) infinite;
 }
@@ -1079,4 +1086,45 @@ html.has-cursor .cursor-ring {
   color: var(--grey);
   max-width: 46ch;
   line-height: 1.5;
+}
+
+
+/* ── Print — articles on paper ────────────────────────────────────── */
+
+@media print {
+  .nav,
+  .menu,
+  .cursor,
+  .grain,
+  .backdrop,
+  .page-curtain,
+  .rail,
+  .progress,
+  .footer,
+  .marquee,
+  .hero__scroll {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  *,
+  *::before,
+  *::after {
+    color: #141414 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.75em;
+    color: #666 !important;
+  }
+  .post__body {
+    max-width: none;
+    font-size: 11pt;
+    line-height: 1.6;
+  }
 }

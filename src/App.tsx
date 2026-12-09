@@ -167,7 +167,7 @@ export default function App() {
         onClick={(e) => {
           e.preventDefault()
           const el = document.getElementById('main')
-          el?.scrollIntoView({ behavior: 'smooth' })
+          el?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
           el?.focus?.()
         }}
       >

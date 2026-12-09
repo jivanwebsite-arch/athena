@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { stopScroll, startScroll } from '../../lib/lenis'
 import { mergePublishedPr } from '../../lib/publish'
+import { trapFocus } from '../../lib/focusTrap'
 
 type Phase = 'running' | 'pr' | 'merging' | 'merged' | 'error'
 
@@ -24,6 +25,10 @@ export default function PublishDialog({ title, run, onClose, onMerged }: Props) 
   const [error, setError] = useState('')
   const started = useRef(false)
   const logRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
+  const busyRef = useRef(false)
 
   const note = (s: string) => setLog((l) => [...l, `  ✓ ${s}`])
 
@@ -35,6 +40,26 @@ export default function PublishDialog({ title, run, onClose, onMerged }: Props) 
   useEffect(() => {
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight
   }, [log])
+
+  /* Dialog behavior: trap Tab, focus the panel, Escape closes (unless busy). */
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const opener = document.activeElement as HTMLElement | null
+    const release = trapFocus(root)
+    const target = root.querySelector<HTMLElement>('button:not([disabled]), a[href]') ?? root
+    if (target === root) root.tabIndex = -1
+    target.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !busyRef.current) closeRef.current()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      release()
+      document.removeEventListener('keydown', onKey)
+      opener?.focus()
+    }
+  }, [])
 
   useEffect(() => {
     if (started.current) return
@@ -72,9 +97,16 @@ export default function PublishDialog({ title, run, onClose, onMerged }: Props) 
   }
 
   const busy = phase === 'running' || phase === 'merging'
+  busyRef.current = busy
 
   return (
-    <div className="desk-dialog" role="dialog" aria-modal="true" aria-label="Publish story">
+    <div
+      className="desk-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Publish story"
+      ref={rootRef}
+    >
       <div className="desk-dialog__panel">
         <p className="desk-dialog__eyebrow">Publish</p>
         <h2 className="desk-dialog__title">{title}</h2>

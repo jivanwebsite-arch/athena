@@ -7,6 +7,8 @@ import {
   isCoarsePointer,
 } from '../lib/gsap'
 import { site } from '../content/site'
+import { articles } from '../content/articles'
+import { Link } from '../lib/router'
 
 /**
  * SECTION 1 · Cinematic hero — the marble Athena emerges from darkness,
@@ -14,6 +16,7 @@ import { site } from '../content/site'
  */
 export default function HeroSection() {
   const rootRef = useRef<HTMLElement>(null)
+  const featured = articles.find((a) => a.featured) ?? articles[0]
 
   useGSAP(
     () => {
@@ -21,7 +24,7 @@ export default function HeroSection() {
 
       /* ── Entrance: sculpture emerges from the void ── */
       if (!reduced) {
-        const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
+        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
 
         tl.fromTo(
           '.hero__img-wrap',
@@ -45,7 +48,7 @@ export default function HeroSection() {
           })
           tl.from(
             chars.chars,
-            { yPercent: 118, duration: 1.2, stagger: 0.035, ease: 'power4.out' },
+            { yPercent: 118, duration: 1.2, stagger: 0.035, ease: 'expo.out' },
             0.35,
           )
         }
@@ -65,7 +68,7 @@ export default function HeroSection() {
           0.7,
         )
         tl.fromTo(
-          '.hero__line, .hero__statement, .hero__side-phrase',
+          '.hero__line, .hero__statement, .hero__side-phrase, .hero__cta',
           { autoAlpha: 0, y: 34 },
           { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12 },
           0.95,
@@ -230,6 +233,22 @@ export default function HeroSection() {
           <p className="hero__line">{site.heroLine2}</p>
         </div>
         <p className="hero__statement">{site.heroStatement}</p>
+        <div className="hero__cta">
+          <Link
+            to={`/article/${featured.slug}`}
+            className="btn btn--gold"
+            data-magnetic="0.16"
+            data-cursor="READ"
+          >
+            {site.heroCtaFeatured}
+            <span className="btn__arrow" aria-hidden="true">
+              →
+            </span>
+          </Link>
+          <Link to="/stories" className="btn btn--ghost" data-magnetic="0.1" data-cursor="BROWSE">
+            {site.heroCtaBrowse}
+          </Link>
+        </div>
       </div>
 
       <div className="hero__scroll" aria-hidden="true">

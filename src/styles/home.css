@@ -171,7 +171,7 @@
 }
 .hero__eyebrow span {
   font-size: var(--fs-label);
-  letter-spacing: 0.3em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold);
   border: 0.0625rem solid rgba(214, 183, 90, 0.35);
@@ -258,11 +258,11 @@
 .hero__title .hero__dot,
 .hero__title .hero__dot .char {
   background: none;
-  -webkit-text-fill-color: var(--crimson);
+  -webkit-text-fill-color: var(--crimson-ink);
 }
 
 .hero__title .hero__dot {
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 .hero__lines {
@@ -283,6 +283,13 @@
 .hero__line strong {
   color: var(--gold);
   font-weight: 600;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.6rem;
 }
 
 .hero__statement {
@@ -350,7 +357,7 @@
   letter-spacing: 0.06em;
 }
 .hero__side-phrase strong {
-  color: var(--crimson);
+  color: var(--crimson-ink);
   font-weight: 600;
 }
 
@@ -433,7 +440,7 @@
   color: var(--gold);
 }
 .marquee__item--crimson {
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 .marquee__item--outline {
   color: transparent;
@@ -448,7 +455,7 @@
 }
 
 .marquee__sep {
-  color: var(--crimson);
+  color: var(--crimson-ink);
   font-size: 1.6rem;
 }
 
@@ -484,7 +491,7 @@
   line-height: 1.02;
 }
 .intro__title .accent {
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 .intro__title .gold {
   color: var(--gold);
@@ -617,9 +624,9 @@
   align-items: center;
   gap: 0.7rem;
   font-size: var(--fs-label);
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 .featured__cat::before {
   content: '';
@@ -662,7 +669,7 @@
 .featured__meta span:not(:last-child)::after {
   content: '·';
   margin-left: 1.4rem;
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 @media (max-width: 56.25rem) {
@@ -710,7 +717,7 @@
 
 .latest__all {
   font-size: var(--fs-label);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ivory);
   display: inline-flex;
@@ -845,7 +852,7 @@
   font-family: var(--font-sans);
   font-size: 0.58rem;
   font-weight: 600;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   padding: 0.34rem 0.66rem;
   background: rgba(6, 6, 6, 0.78);
@@ -857,7 +864,7 @@
   border-color: rgba(214, 183, 90, 0.45);
 }
 .story__stream--modern {
-  color: #e2555f;
+  color: var(--crimson-ink);
   border-color: rgba(159, 24, 32, 0.55);
 }
 
@@ -877,7 +884,7 @@
 
 .story__cat {
   font-size: 0.66rem;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -928,7 +935,7 @@
 .story__meta span:not(:last-child)::after {
   content: '·';
   margin-left: 1.2rem;
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 /* ── 6 · Categories ────────────────────────────────────────────────── */
@@ -957,7 +964,7 @@
   font-style: italic;
   font-weight: 400;
   text-transform: none;
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 .catlist__rows {
@@ -1001,7 +1008,7 @@
 
 .catrow__num {
   font-size: 0.75rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   color: var(--grey);
   transition: color 0.35s var(--ease);
 }
@@ -1153,7 +1160,7 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.1rem;
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 
 @media (max-width: 56.25rem) {
@@ -1219,7 +1226,7 @@
   display: block;
   font-family: var(--font-sans);
   font-size: var(--fs-label);
-  letter-spacing: 0.3em;
+  letter-spacing: 0.22em;
   color: var(--grey);
   margin-bottom: 2rem;
 }
@@ -1235,7 +1242,7 @@
 }
 
 .horizon__panel:nth-child(2) .horizon__latin {
-  color: var(--crimson);
+  color: var(--crimson-ink);
 }
 .horizon__panel:nth-child(3) .horizon__latin {
   color: var(--gold);
@@ -1365,7 +1372,7 @@
     right: var(--pad);
     font-family: var(--font-sans);
     font-size: 0.64rem;
-    letter-spacing: 0.26em;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--gold);
     animation: hint-nudge 1.8s var(--ease) infinite;

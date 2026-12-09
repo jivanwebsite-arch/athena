@@ -27,6 +27,14 @@ export default function HeroSection() {
       if (!reduced) {
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
 
+        /* the frame closes in — widescreen letterbox */
+        tl.fromTo(
+          '.hero__letterbox-bar',
+          { scaleY: 0 },
+          { scaleY: 1, duration: 1.1, stagger: 0.12, ease: 'power3.inOut' },
+          0,
+        )
+
         tl.fromTo(
           '.hero__canvas, .hero__orbs',
           { autoAlpha: 0, scale: 1.06 },
@@ -166,6 +174,12 @@ export default function HeroSection() {
         </div>
         <div className="hero__glow" />
         <div className="hero__vignette" />
+      </div>
+
+      {/* widescreen frame — bars slide in like a film opening */}
+      <div className="hero__letterbox" aria-hidden="true">
+        <span className="hero__letterbox-bar hero__letterbox-bar--top" />
+        <span className="hero__letterbox-bar hero__letterbox-bar--bottom" />
       </div>
 
       <p className="hero__side-phrase" aria-hidden="true">

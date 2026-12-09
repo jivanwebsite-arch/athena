@@ -62,10 +62,10 @@ export default function Home() {
         const backdrop = document.querySelector<HTMLElement>('.backdrop')
         if (backdrop) {
           const shifts: Array<[string, string, string]> = [
-            ['.featured', '#151515', '#090909'],
-            ['.latest', '#090909', '#151515'],
-            ['.catlist', '#151515', '#090909'],
-            ['.philosophy', '#090909', '#151515'],
+            ['.featured', '#141210', '#0a0908'],
+            ['.latest', '#0a0908', '#141210'],
+            ['.catlist', '#141210', '#0a0908'],
+            ['.philosophy', '#0a0908', '#141210'],
           ]
           shifts.forEach(([sel, enter, back]) => {
             ScrollTrigger.create({

@@ -1,9 +1,13 @@
-import { site } from '../content/site'
+import { site, categories } from '../content/site'
+import { articles } from '../content/articles'
+import CountUp from '../components/CountUp'
 
 /**
  * SECTION 3 · Editorial introduction — philosophy of the journal.
  */
 export default function IntroSection() {
+  const streams = new Set(articles.map((a) => a.stream ?? 'modern')).size
+
   return (
     <section className="section intro" id="intro" aria-labelledby="intro-title">
       <div className="ornament-meander" style={{ maxWidth: '82rem', margin: '0 auto 3rem' }} />
@@ -32,6 +36,29 @@ export default function IntroSection() {
           <p className="intro__latin">Sapere aude — dare to know.</p>
         </div>
       </div>
+
+      {/* Journal in numbers — Hotpress-style count-up figures */}
+      <div className="intro__stats reveal">
+        <div className="stat">
+          <span className="stat__num">
+            <CountUp value={articles.length} pad={2} />
+          </span>
+          <span className="stat__label">Stories published</span>
+        </div>
+        <div className="stat">
+          <span className="stat__num">
+            <CountUp value={categories.length} pad={2} />
+          </span>
+          <span className="stat__label">Topics covered</span>
+        </div>
+        <div className="stat">
+          <span className="stat__num">
+            <CountUp value={streams} pad={2} />
+          </span>
+          <span className="stat__label">Editorial streams</span>
+        </div>
+      </div>
+
       <p className="u-label" style={{ maxWidth: '82rem', margin: '3rem auto 0', textAlign: 'right' }}>
         {site.tagline}
       </p>

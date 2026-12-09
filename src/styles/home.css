@@ -1391,3 +1391,114 @@
     aspect-ratio: 16 / 10;
   }
 }
+
+/* ── Journal in numbers — count-up figures (Hotpress-style) ────────── */
+
+.intro__stats {
+  max-width: var(--max);
+  margin: 3.5rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding-top: 2.6rem;
+  border-top: 0.0625rem solid var(--hairline);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.stat__num {
+  font-family: var(--font-display);
+  font-size: 4.6rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat__label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@media (max-width: 56.25rem) {
+  .intro__stats {
+    gap: 1.4rem;
+  }
+  .stat__num {
+    font-size: 3.2rem;
+  }
+}
+@media (max-width: 37.5rem) {
+  .stat__num {
+    font-size: 2.6rem;
+  }
+  .stat__label {
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ── Image marquee — infinite band of story covers ─────────────────── */
+
+.imgmarq .marquee__track {
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+  align-items: center;
+}
+
+.imgmarq__tile {
+  flex: none;
+  margin: 0;
+  width: 17rem;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  border: 0.0625rem solid var(--hairline);
+  background: var(--panel);
+  transition:
+    border-color 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    transform 0.5s var(--ease);
+}
+
+.imgmarq__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.78) saturate(0.55) contrast(1.06);
+  transition:
+    transform 0.8s var(--ease),
+    filter 0.8s var(--ease);
+}
+
+.imgmarq__tile:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 0 2.6rem rgba(34, 211, 238, 0.18);
+  transform: translateY(-4px);
+}
+.imgmarq__tile:hover img {
+  transform: scale(1.06);
+  filter: brightness(0.95) saturate(0.8) contrast(1.06);
+}
+
+@media (max-width: 56.25rem) {
+  .imgmarq__tile {
+    width: 13rem;
+  }
+}
+@media (max-width: 37.5rem) {
+  .imgmarq__tile {
+    width: 11rem;
+  }
+}

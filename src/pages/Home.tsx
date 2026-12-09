@@ -11,6 +11,8 @@ import TenetsSection from '../sections/TenetsSection'
 import Marquee from '../components/Marquee'
 import ChapterRail from '../components/ChapterRail'
 import { marquee } from '../content/site'
+import { articles } from '../content/articles'
+import ImageMarquee from '../components/ImageMarquee'
 
 /**
  * Homepage — nine movements: nav, hero, marquee, intro,
@@ -126,6 +128,7 @@ export default function Home() {
       <IntroSection />
       <FeaturedSection />
       <LatestSection />
+      <ImageMarquee images={articles.map((a) => ({ src: a.cover, alt: a.coverAlt }))} />
       <CategoriesSection />
       <PhilosophySection />
       <TenetsSection />

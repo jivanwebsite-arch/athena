@@ -58,4 +58,4 @@ jobs:
       - name: Ensure custom domain
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pages" -f cname=athena.is-a.dev
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/pages" -f cname=athena.is-a.dev

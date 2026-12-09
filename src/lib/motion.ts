@@ -57,7 +57,7 @@ export function revealImage(el: HTMLElement) {
   tl.fromTo(
     el,
     { clipPath: 'inset(100% 0 0 0)', scale: 1.12 },
-    { clipPath: 'inset(0% 0 0 0)', scale: 1, duration: 1.4, ease: 'power4.out' },
+    { clipPath: 'inset(0% 0 0 0)', scale: 1, duration: 1.4, ease: 'expo.out' },
     0,
   ).fromTo(
     sweep,

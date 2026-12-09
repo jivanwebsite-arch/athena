@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap'
 import { stopScroll, startScroll } from '../lib/lenis'
 import { Link, useRoute } from '../lib/router'
+import { trapFocus } from '../lib/focusTrap'
 import { nav, categories, site } from '../content/site'
 
 /**
@@ -53,7 +54,7 @@ export default function Nav() {
               clipPath: 'inset(0 0 0% 0)',
               duration: prefersReducedMotion() ? 0 : 0.8,
               stagger: 0.055,
-              ease: 'power4.out',
+              ease: 'expo.out',
             },
             prefersReducedMotion() ? 0 : '-=0.25',
           )
@@ -88,6 +89,25 @@ export default function Nav() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  /* Real dialog behavior: focus the close button on open, trap Tab inside,
+     mark the page behind inert, restore focus on close. */
+  useEffect(() => {
+    if (!open) return
+    const menu = menuRef.current
+    const opener = document.activeElement as HTMLElement | null
+    const behind = [document.getElementById('main'), document.querySelector('footer')].filter(
+      (el): el is HTMLElement => Boolean(el),
+    )
+    behind.forEach((el) => el.setAttribute('inert', ''))
+    const release = menu ? trapFocus(menu) : null
+    menu?.querySelector<HTMLElement>('.menu__close')?.focus()
+    return () => {
+      release?.()
+      behind.forEach((el) => el.removeAttribute('inert'))
+      opener?.focus()
+    }
+  }, [open])
+
   const isActive = (to: string) =>
     to === '/' ? route.path === '/' : route.path.startsWith(to)
 
@@ -95,7 +115,7 @@ export default function Nav() {
     <>
       <header className={`nav${scrolled ? ' is-scrolled' : ''}`}>
         <Link to="/" className="nav__logo" aria-label="ATHENA — home">
-          ATHENA<sup>®</sup>
+          ATHENA
         </Link>
 
         <div className="nav__right">
@@ -105,6 +125,7 @@ export default function Nav() {
                 key={item.to}
                 to={item.to}
                 className={`nav__link${isActive(item.to) ? ' is-active' : ''}`}
+                aria-current={isActive(item.to) ? 'page' : undefined}
               >
                 {item.label}
               </Link>

@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      /* Marks that JS is alive: scroll-reveal hiding is scoped to .is-js
+         so a failed bundle never leaves content invisible. */
+      document.documentElement.classList.add('is-js')
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

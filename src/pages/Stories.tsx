@@ -64,7 +64,11 @@ export default function Stories({ category }: Props) {
 
       <section className="archive" aria-label="Stories">
         <nav className="archive__filters" aria-label="Filter by category">
-          <Link to="/stories" className={`chip${!active ? ' is-active' : ''}`}>
+          <Link
+            to="/stories"
+            className={`chip${!active ? ' is-active' : ''}`}
+            aria-current={!active ? 'page' : undefined}
+          >
             All
           </Link>
           {categories.map((c) => (
@@ -72,6 +76,7 @@ export default function Stories({ category }: Props) {
               key={c.slug}
               to={`/category/${c.slug}`}
               className={`chip${active === c.slug ? ' is-active' : ''}`}
+              aria-current={active === c.slug ? 'page' : undefined}
             >
               {c.name}
             </Link>

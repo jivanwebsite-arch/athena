@@ -52,10 +52,14 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      # Keep the custom domain attached to the Pages site (as code).
-      # DNS for athena.is-a.dev is registered separately via is-a.dev;
-      # GitHub provisions HTTPS automatically once the records resolve.
-      - name: Ensure custom domain
+      # Read-only guard: the custom domain itself must be set in
+      # Settings → Pages (the update API needs Administration write,
+      # which GITHUB_TOKEN can never hold). Warn while it's missing.
+      - name: Check custom domain
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/pages" -f cname=athena.is-a.dev
+        run: |
+          CNAME=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.cname // empty')
+          if [ "$CNAME" != "athena.is-a.dev" ]; then
+            echo "::warning::Custom domain not set — enter athena.is-a.dev in Settings → Pages"
+          fi

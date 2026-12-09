@@ -4,24 +4,24 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── Neo-glass palette (public site) ── */
-  --bg: #050508;
-  --bg-deep: #030305;
-  --panel: #0a0a12;
-  --ink: #f2f2f7;
-  --ink-2: #a0a2b4;
-  --ink-3: #6b6d80;
-  --violet: #8b5cf6;
-  --violet-2: #a78bfa;
-  --cyan: #22d3ee;
-  --cyan-2: #67e8f9;
-  --grad: linear-gradient(115deg, #8b5cf6 0%, #22d3ee 100%);
-  --grad-soft: linear-gradient(115deg, rgba(139, 92, 246, 0.16), rgba(34, 211, 238, 0.12));
-  --glass: rgba(255, 255, 255, 0.045);
-  --glass-2: rgba(255, 255, 255, 0.085);
-  --hairline: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.18);
-  --blur: blur(20px) saturate(1.4);
+  /* ── Cinematic palette (public site) — warm key, cool fill ── */
+  --bg: #0b0a08;
+  --bg-deep: #070605;
+  --panel: #16130f;
+  --ink: #efe9e0;
+  --ink-2: #aca498;
+  --ink-3: #7a7267;
+  --violet: #e8a33d; /* key light — amber (legacy token name) */
+  --violet-2: #ffc46b;
+  --cyan: #45b0a8; /* fill light — teal (legacy token name) */
+  --cyan-2: #6fcabf;
+  --grad: linear-gradient(115deg, #ffc46b 0%, #e8a33d 48%, #45b0a8 115%);
+  --grad-soft: linear-gradient(115deg, rgba(232, 163, 61, 0.16), rgba(69, 176, 160, 0.12));
+  --glass: rgba(239, 233, 224, 0.05);
+  --glass-2: rgba(239, 233, 224, 0.09);
+  --hairline: rgba(239, 233, 224, 0.1);
+  --hairline-strong: rgba(239, 233, 224, 0.2);
+  --blur: blur(20px) saturate(1.3);
 
   /* ── Legacy tokens (admin desk + compat) ── */
   --black: #060606;
@@ -38,11 +38,12 @@
   --line: rgba(214, 183, 90, 0.15);
   --line-strong: rgba(214, 183, 90, 0.35);
 
-  /* ── Type ── */
-  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  /* ── Type — film titles × credits × subtitles ── */
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-title: var(--font-display);
   --font-body: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
-  --font-sans: var(--font-display);
-  --font-serif: var(--font-display); /* legacy alias — neo-glass drops serifs */
+  --font-sans: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-serif: var(--font-display); /* legacy alias — serif = Playfair */
 
   --fs-hero: 11rem;
   --fs-h2: 4.5rem;
@@ -58,9 +59,9 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --dur: 0.55s;
 
-  /* ── Radii — glass wants softer corners ── */
-  --r-card: 1.5rem;
-  --r-md: 1rem;
+  /* ── Radii — film frames are crisp ── */
+  --r-card: 0.6rem;
+  --r-md: 0.4rem;
   --r-pill: 999px;
 }
 
@@ -147,7 +148,7 @@ ol {
   background: var(--bg-deep);
 }
 ::-webkit-scrollbar-thumb {
-  background: #26263a;
+  background: #2b2620;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--violet);
@@ -164,8 +165,8 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.03;
-  letter-spacing: -0.03em;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -260,23 +261,23 @@ h4 {
 /* Primary — neon gradient (legacy class name) */
 .btn--gold {
   border: 0.0625rem solid transparent;
-  color: #06060a;
+  color: #100c08;
   background: var(--grad);
-  box-shadow: 0 0.4rem 1.6rem rgba(139, 92, 246, 0.35);
+  box-shadow: 0 0.4rem 1.6rem rgba(232, 163, 61, 0.35);
 }
 .btn--gold:hover {
-  color: #06060a;
-  box-shadow: 0 0.6rem 2.2rem rgba(34, 211, 238, 0.4);
+  color: #100c08;
+  box-shadow: 0 0.6rem 2.2rem rgba(69, 176, 160, 0.4);
   transform: translateY(-0.1rem);
 }
 
 .btn--crimson {
   background: var(--grad);
-  color: #06060a;
+  color: #100c08;
   border: 0.0625rem solid transparent;
 }
 .btn--crimson:hover {
-  color: #06060a;
+  color: #100c08;
 }
 
 /* Ghost — frosted glass */
@@ -288,7 +289,7 @@ h4 {
   backdrop-filter: var(--blur);
 }
 .btn--ghost:hover {
-  color: #06060a;
+  color: #100c08;
   border-color: var(--cyan);
 }
 
@@ -350,7 +351,7 @@ h4 {
 }
 
 .nav.is-scrolled {
-  background: rgba(8, 8, 14, 0.72);
+  background: rgba(11, 10, 8, 0.76);
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
   border-bottom-color: var(--hairline);
@@ -446,7 +447,7 @@ h4 {
 .nav__menu-btn:hover {
   border-color: var(--cyan);
   color: var(--cyan);
-  box-shadow: 0 0 1.6rem rgba(34, 211, 238, 0.28);
+  box-shadow: 0 0 1.6rem rgba(69, 176, 160, 0.28);
 }
 
 .nav__burger {
@@ -481,8 +482,8 @@ h4 {
   inset: 0;
   z-index: 400;
   background:
-    radial-gradient(60rem 42rem at 12% 112%, rgba(139, 92, 246, 0.24), transparent 62%),
-    radial-gradient(52rem 38rem at 88% -12%, rgba(34, 211, 238, 0.16), transparent 62%),
+    radial-gradient(60rem 42rem at 12% 112%, rgba(232, 163, 61, 0.24), transparent 62%),
+    radial-gradient(52rem 38rem at 88% -12%, rgba(69, 176, 160, 0.16), transparent 62%),
     var(--bg-deep);
   visibility: hidden;
   clip-path: inset(0 0 100% 0);
@@ -642,8 +643,8 @@ h4 {
   inset: 0;
   z-index: 500;
   background: var(--bg-deep);
-  transform: scaleY(0);
-  transform-origin: bottom;
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   display: grid;
   place-items: center;
@@ -661,16 +662,6 @@ h4 {
   opacity: 0;
   transform: translateY(1rem);
 }
-.transition__line {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 0.1875rem;
-  background: var(--grad);
-  transform: scaleX(0);
-}
-
 /* ── Custom cursor ─────────────────────────────────────────────────── */
 
 .cursor,
@@ -689,7 +680,7 @@ h4 {
   border-radius: 50%;
   background: var(--cyan);
   margin: -0.2rem 0 0 -0.2rem;
-  box-shadow: 0 0 0.8rem rgba(34, 211, 238, 0.7);
+  box-shadow: 0 0 0.8rem rgba(69, 176, 160, 0.7);
 }
 
 .cursor-ring {
@@ -697,7 +688,7 @@ h4 {
   height: 2.4rem;
   margin: -1.2rem 0 0 -1.2rem;
   border-radius: 50%;
-  border: 0.0625rem solid rgba(34, 211, 238, 0.45);
+  border: 0.0625rem solid rgba(69, 176, 160, 0.45);
   display: grid;
   place-items: center;
   transition:
@@ -714,7 +705,7 @@ h4 {
   font-weight: 700;
   letter-spacing: 0.17em;
   text-transform: uppercase;
-  color: #06060a;
+  color: #100c08;
   opacity: 0;
   transition: opacity 0.25s var(--ease);
 }
@@ -781,7 +772,7 @@ html.has-cursor .cursor-ring {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.7) contrast(1.05) brightness(0.9);
+  filter: saturate(0.78) sepia(0.12) contrast(1.05) brightness(0.9);
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -795,7 +786,7 @@ html.has-cursor .cursor-ring {
 .footer {
   border-top: 0.0625rem solid var(--hairline);
   background:
-    radial-gradient(50rem 26rem at 50% -30%, rgba(139, 92, 246, 0.14), transparent 70%),
+    radial-gradient(50rem 26rem at 50% -30%, rgba(232, 163, 61, 0.14), transparent 70%),
     var(--bg-deep);
   padding: max(4rem, 8vh) var(--pad) 2rem;
   position: relative;
@@ -836,6 +827,8 @@ html.has-cursor .cursor-ring {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem;
+  text-align: center;
+  justify-items: center;
 }
 
 .footer__col-title {
@@ -850,10 +843,19 @@ html.has-cursor .cursor-ring {
   color: transparent;
   margin-bottom: 1.1rem;
 }
+.footer__col-title::after {
+  content: '';
+  display: block;
+  width: 2.2rem;
+  height: 0.0625rem;
+  margin: 0.55rem auto 0;
+  background: var(--grad);
+}
 
 .footer__col-links {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.6rem;
 }
 
@@ -940,9 +942,9 @@ html.has-cursor .cursor-ring {
   background: linear-gradient(
     105deg,
     transparent 32%,
-    rgba(139, 92, 246, 0) 44%,
-    rgba(139, 92, 246, 0.4) 50%,
-    rgba(34, 211, 238, 0.3) 53%,
+    rgba(232, 163, 61, 0) 44%,
+    rgba(232, 163, 61, 0.4) 50%,
+    rgba(69, 176, 160, 0.3) 53%,
     transparent 66%
   );
   mix-blend-mode: screen;
@@ -955,8 +957,8 @@ html.has-cursor .cursor-ring {
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(64rem 44rem at 82% -12%, rgba(139, 92, 246, 0.13), transparent 58%),
-    radial-gradient(56rem 40rem at -12% 64%, rgba(34, 211, 238, 0.09), transparent 58%),
+    radial-gradient(64rem 44rem at 82% -12%, rgba(232, 163, 61, 0.13), transparent 58%),
+    radial-gradient(56rem 40rem at -12% 64%, rgba(69, 176, 160, 0.09), transparent 58%),
     var(--bg);
   pointer-events: none;
 }
@@ -1030,11 +1032,11 @@ html.has-cursor .cursor-ring {
 }
 
 .rail__item.is-active {
-  color: var(--cyan);
+  color: var(--violet);
 }
 
 .rail__item.is-active .rail__num {
-  text-shadow: 0 0 0.9rem rgba(34, 211, 238, 0.65);
+  text-shadow: 0 0 0.9rem rgba(232, 163, 61, 0.65);
 }
 
 .rail__name {

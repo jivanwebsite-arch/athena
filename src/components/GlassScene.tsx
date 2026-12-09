@@ -57,7 +57,7 @@ export default function GlassScene() {
       roughness: 0.08,
       ior: 1.45,
       metalness: 0,
-      color: new THREE.Color('#dfe6ff'),
+      color: new THREE.Color('#f7e9d4'),
       iridescence: 0.7,
       iridescenceIOR: 1.3,
       envMapIntensity: 1.4,
@@ -68,16 +68,16 @@ export default function GlassScene() {
     /* Neon wireframe shell */
     const shellGeo = new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.53, 0))
     const shellMat = new THREE.LineBasicMaterial({
-      color: '#22d3ee',
+      color: '#e8a33d',
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.45,
     })
     const shell = new THREE.LineSegments(shellGeo, shellMat)
 
     /* Violet core */
     const coreGeo = new THREE.IcosahedronGeometry(0.45, 1)
     const coreMat = new THREE.MeshBasicMaterial({
-      color: '#8b5cf6',
+      color: '#45b0a8',
       transparent: true,
       opacity: 0.9,
     })
@@ -99,21 +99,21 @@ export default function GlassScene() {
     const particleGeo = new THREE.BufferGeometry()
     particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
     const particleMat = new THREE.PointsMaterial({
-      color: '#67e8f9',
+      color: '#f0c489',
       size: 0.035,
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.55,
       sizeAttenuation: true,
     })
     const particles = new THREE.Points(particleGeo, particleMat)
     scene.add(particles)
 
     /* Rim lights */
-    const key = new THREE.DirectionalLight('#ffffff', 1.3)
+    const key = new THREE.DirectionalLight('#ffe3bd', 1.5)
     key.position.set(4, 6, 5)
-    const rimV = new THREE.DirectionalLight('#8b5cf6', 2.4)
+    const rimV = new THREE.DirectionalLight('#45b0a8', 2.1)
     rimV.position.set(-5, -2, -4)
-    const rimC = new THREE.DirectionalLight('#22d3ee', 1.7)
+    const rimC = new THREE.DirectionalLight('#e8a33d', 1.5)
     rimC.position.set(5, -3, -2)
     scene.add(key, rimV, rimC)
 
@@ -161,10 +161,10 @@ export default function GlassScene() {
       pointer.x += (target.x - pointer.x) * 0.05
       pointer.y += (target.y - pointer.y) * 0.05
 
-      group.rotation.y += dt * 0.18 + pointer.x * dt * 0.5
+      group.rotation.y += dt * 0.11 + pointer.x * dt * 0.4
       group.rotation.x = Math.sin(t * 0.0004) * 0.18 + pointer.y * 0.28
       group.position.y = 0.1 + Math.sin(t * 0.0008) * 0.14
-      core.rotation.y -= dt * 0.55
+      core.rotation.y -= dt * 0.4
       particles.rotation.y += dt * 0.02
 
       renderer.render(scene, camera)

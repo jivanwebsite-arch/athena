@@ -98,7 +98,7 @@ export default function App() {
     }
   }, [display])
 
-  /* Cinematic route transition: crimson-gold curtain swaps the page */
+  /* Film cut: dip to black, studio mark flashes, picture returns */
   useEffect(() => {
     if (prevPath.current === null) {
       prevPath.current = route.path
@@ -109,7 +109,6 @@ export default function App() {
 
     const overlay = overlayRef.current
     const mark = markRef.current
-    const line = overlay?.querySelector<HTMLElement>('.transition__line') ?? null
 
     const swap = () => {
       setDisplay(route)
@@ -124,40 +123,16 @@ export default function App() {
     }
 
     const tl = gsap.timeline()
-    if (line) {
-      tl.fromTo(
-        line,
-        { scaleX: 0, transformOrigin: 'left center' },
-        { scaleX: 1, duration: 0.32, ease: 'power3.in' },
-        0,
-      )
-    }
-    tl.to(overlay, {
-      scaleY: 1,
-      duration: 0.32,
-      ease: 'power3.in',
-      transformOrigin: 'bottom',
-    })
-      .to(mark, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out' }, '-=0.1')
+    tl.to(overlay, { autoAlpha: 1, duration: 0.3, ease: 'power2.inOut' }, 0)
+      .to(mark, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'power2.out' }, 0.14)
       .add(swap)
-      .to(mark, { autoAlpha: 0, duration: 0.16, ease: 'power2.in' }, '+=0.18')
-      .to(overlay, {
-        scaleY: 0,
-        duration: 0.38,
-        ease: 'power3.out',
-        transformOrigin: 'top',
-      })
-      .set(overlay, { transformOrigin: 'bottom' })
-    if (line) {
-      tl.set(line, { transformOrigin: 'right center' }, '<')
-      tl.to(line, { scaleX: 0, duration: 0.38, ease: 'power3.out' }, '<')
-    }
+      .to(mark, { autoAlpha: 0, duration: 0.16, ease: 'power2.in' }, '+=0.24')
+      .to(overlay, { autoAlpha: 0, duration: 0.5, ease: 'power2.inOut' })
 
     return () => {
       tl.kill()
-      gsap.set(overlay, { scaleY: 0, transformOrigin: 'bottom' })
+      gsap.set(overlay, { autoAlpha: 0 })
       gsap.set(mark, { autoAlpha: 0 })
-      if (line) gsap.set(line, { scaleX: 0 })
     }
   }, [route])
 
@@ -191,7 +166,6 @@ export default function App() {
         <span className="transition__mark" ref={markRef}>
           ATHENA
         </span>
-        <span className="transition__line" />
       </div>
       <div className="grain" aria-hidden="true" />
     </>

@@ -9,10 +9,11 @@ import {
 import { site } from '../content/site'
 import { articles } from '../content/articles'
 import { Link } from '../lib/router'
+import GlassScene from '../components/GlassScene'
 
 /**
- * SECTION 1 · Cinematic hero — the marble Athena emerges from darkness,
- * monumental typography assembles around her, layered parallax depth.
+ * SECTION 1 · Neo-glass hero — a WebGL crystal floats in a neon void,
+ * monumental grotesk typography assembles around it, layered parallax depth.
  */
 export default function HeroSection() {
   const rootRef = useRef<HTMLElement>(null)
@@ -22,13 +23,13 @@ export default function HeroSection() {
     () => {
       const reduced = prefersReducedMotion()
 
-      /* ── Entrance: sculpture emerges from the void ── */
+      /* ── Entrance: the crystal fades up from the void ── */
       if (!reduced) {
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
 
         tl.fromTo(
-          '.hero__img-wrap',
-          { autoAlpha: 0, scale: 1.1 },
+          '.hero__canvas, .hero__orbs',
+          { autoAlpha: 0, scale: 1.06 },
           { autoAlpha: 1, scale: 1, duration: 2.1, ease: 'power2.out' },
           0,
         )
@@ -73,14 +74,13 @@ export default function HeroSection() {
           { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12 },
           0.95,
         )
-        tl.fromTo('.hero__lamp', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.4, ease: 'power1.inOut' }, 1.15)
         tl.fromTo('.hero__scroll', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 1.6)
       }
 
-      /* ── Scroll: layered depth (image drifts, type lifts away) ── */
+      /* ── Scroll: layered depth (scene drifts, type lifts away) ── */
       if (!reduced) {
-        gsap.to('.hero__img', {
-          yPercent: 10,
+        gsap.to('.hero__canvas', {
+          yPercent: 8,
           ease: 'none',
           scrollTrigger: {
             trigger: rootRef.current,
@@ -123,55 +123,31 @@ export default function HeroSection() {
         })
       }
 
-      /* ── Mouse parallax: the sculpture breathes with the cursor ── */
+      /* ── Mouse parallax: type and neon drift with the cursor ── */
       if (!reduced && !isCoarsePointer()) {
-        const wrap = rootRef.current?.querySelector<HTMLElement>('.hero__img-wrap')
         const content = rootRef.current?.querySelector<HTMLElement>('.hero__content')
         const glow = rootRef.current?.querySelector<HTMLElement>('.hero__glow')
-        if (wrap && content) {
-          const wx = gsap.quickTo(wrap, 'x', { duration: 0.9, ease: 'power3' })
-          const wy = gsap.quickTo(wrap, 'y', { duration: 0.9, ease: 'power3' })
-          const wry = gsap.quickTo(wrap, 'rotationY', { duration: 1.1, ease: 'power3' })
-          const wrx = gsap.quickTo(wrap, 'rotationX', { duration: 1.1, ease: 'power3' })
+        const orbs = rootRef.current?.querySelector<HTMLElement>('.hero__orbs')
+        if (content) {
           const cx = gsap.quickTo(content, 'x', { duration: 0.9, ease: 'power3' })
           const cy = gsap.quickTo(content, 'y', { duration: 0.9, ease: 'power3' })
           const gx = glow ? gsap.quickTo(glow, 'x', { duration: 1.4, ease: 'power3' }) : null
           const gy = glow ? gsap.quickTo(glow, 'y', { duration: 1.4, ease: 'power3' }) : null
-
-          /* The Lamp: page-space target (hero starts at page top, so
-             clientY + scrollY === position inside the stage). */
-          const stage = rootRef.current?.querySelector<HTMLElement>('.hero__stage')
-          let tx = window.innerWidth * 0.66
-          let ty = window.innerHeight * 0.36
-          let lx = tx
-          let ly = ty
-          let raf = 0
-          const tick = () => {
-            lx += (tx - lx) * 0.08
-            ly += (ty - ly) * 0.08
-            stage?.style.setProperty('--lx', `${lx.toFixed(1)}px`)
-            stage?.style.setProperty('--ly', `${ly.toFixed(1)}px`)
-            raf = requestAnimationFrame(tick)
-          }
-          raf = requestAnimationFrame(tick)
+          const ox = orbs ? gsap.quickTo(orbs, 'x', { duration: 1.6, ease: 'power3' }) : null
+          const oy = orbs ? gsap.quickTo(orbs, 'y', { duration: 1.6, ease: 'power3' }) : null
 
           const onMove = (e: MouseEvent) => {
             const nx = e.clientX / window.innerWidth - 0.5
             const ny = e.clientY / window.innerHeight - 0.5
-            wx(nx * -22)
-            wy(ny * -14)
-            wry(nx * 7)
-            wrx(ny * -5)
             cx(nx * 12)
             cy(ny * 8)
             gx?.(nx * 34)
             gy?.(ny * 22)
-            tx = e.clientX
-            ty = e.clientY + window.scrollY
+            ox?.(nx * -18)
+            oy?.(ny * -12)
           }
           window.addEventListener('mousemove', onMove, { passive: true })
           return () => {
-            cancelAnimationFrame(raf)
             window.removeEventListener('mousemove', onMove)
           }
         }
@@ -183,29 +159,13 @@ export default function HeroSection() {
   return (
     <section className="hero" id="top" ref={rootRef} aria-label="Introduction">
       <div className="hero__stage" aria-hidden="true">
-        <div className="hero__img-wrap">
-          <div className="hero__img-breath">
-            <img
-              className="hero__img"
-              src="img/athena/hero.jpg"
-              alt=""
-              fetchPriority="high"
-              decoding="async"
-            />
-            {/* "The Lamp" — a bright copy of the sculpture revealed only
-                where the reader's light falls (see .hero__img--lit). */}
-            <img
-              className="hero__img hero__img--lit"
-              src="img/athena/hero.jpg"
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-            />
-          </div>
+        <GlassScene />
+        <div className="hero__orbs">
+          <span className="hero__orb hero__orb--violet" />
+          <span className="hero__orb hero__orb--cyan" />
         </div>
         <div className="hero__glow" />
         <div className="hero__vignette" />
-        <span className="hero__lamp" aria-hidden="true" />
       </div>
 
       <p className="hero__side-phrase" aria-hidden="true">

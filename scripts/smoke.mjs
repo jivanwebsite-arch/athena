@@ -115,7 +115,7 @@ const counts = {
   railItems: root.querySelectorAll('.rail__item').length,
   backdrop: root.querySelectorAll('.backdrop').length,
   carve: root.querySelectorAll('[data-carve]').length,
-  lamp: root.querySelectorAll('.hero__lamp').length,
+  crystal: root.querySelectorAll('.hero__canvas').length,
 }
 
 console.log('render:', JSON.stringify(counts))
@@ -131,8 +131,8 @@ if (counts.sections < 7 || counts.marquee < 2 || counts.stories < 6 || counts.he
 if (counts.horizonPanels !== 4 || counts.scrubFill !== 1) {
   errors.push('horizontal interlude / manifesto fill missing')
 }
-if (counts.railItems !== 7 || counts.backdrop !== 1 || counts.carve !== 1 || counts.lamp !== 1) {
-  errors.push('signature systems missing (rail/backdrop/carve/lamp)')
+if (counts.railItems !== 7 || counts.backdrop !== 1 || counts.carve !== 1 || counts.crystal !== 1) {
+  errors.push('signature systems missing (rail/backdrop/carve/crystal)')
 }
 /* ── route coverage ─────────────────────────────────────────────── */
 const go = async (hash) => {
